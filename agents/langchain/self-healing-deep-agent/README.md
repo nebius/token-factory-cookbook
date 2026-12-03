@@ -20,7 +20,7 @@ A Deep Agents agent with four business tools (`fetch_usage`, `summarize_usage`, 
 - **Knows when not to:** retries HTTP 429s, corrects its own bad arguments after a 404, and stops on an expired key (401) with a clear message for a person.
 - **Catches silent failures:** output contracts flag a tool that "worked" but returned the wrong thing.
 - **Uses a dedicated repair sub-agent:** the `tool-fixer` works in its own context, so the main agent's context stays small.
-- **Guards every patch:** a `tools/` allowlist, syntax check, a scope check that blocks new imports beyond parsing helpers and dynamic-code calls such as `eval`, backup, an isolated pytest run and replay of the failed call (without API keys in their environment), rollback, and at most two attempts per tool.
+- **Guards every patch:** a `tools/` allowlist, syntax check, a scope check that blocks new imports beyond parsing helpers, modules reached through other modules, and dynamic code such as `eval`, `open` or dunder access, backup, an isolated pytest run and replay of the failed call (without API keys in their environment), rollback, and at most two attempts per tool.
 - **Keeps the filesystem read-only:** the agent can read tools, tests and failure reports, but `repair_tool` is the only way to change code.
 - **Ships a benchmark and a baseline:** nine situations scored on outcome and on whether the agent touched only what it should, plus the same task on a default Deep Agent without the healing layer.
 - **Records every run:** timed events, streamed tokens, token usage and cost, with an optional live browser view that can also replay a recorded run.
@@ -203,7 +203,7 @@ uv sync --frozen
 uv run pytest
 ```
 
-The 34 tests cover:
+The 35 tests cover:
 
 - each tool's own tests
 - every guardrail: allowlist, open-bug rule, syntax check, scope check, rollback, repair budget, repairs of one tool taking turns, rollback when the checks can't even start, and checks that run without secrets
@@ -215,7 +215,7 @@ The tests swap tool files in and out, and put your own versions back afterwards.
 
 What was verified for this recipe:
 
-- The 34 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
+- The 35 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
 - The recorded results above come from a benchmark run against Token Factory during development in November 2026. Live Token Factory calls were not re-run for this cookbook copy. Run `uv run run_demo.py S1` to confirm your key's model access and cost.
 
 ## Limitations and cleanup
@@ -223,7 +223,7 @@ What was verified for this recipe:
 - **Small, realistic bugs.** The agent is only as good as the tests and contracts, because they decide what "fixed" means.
 - **Local mock API.** Network time is tiny, so runs against a real API will be slower.
 - **It edits code.** The agent rewrites files in `tools/` during a run, and each run resets them from `scenarios/working/` before and after. In a real project, let it patch on a branch or in a sandbox, and have a person review the diff before it ships.
-- **Outside data reaches the fixer.** The failure report includes HTTP response bodies and runtime values, and the fixer writes code from it. Here every response comes from the recipe's own mock API. Against a real API, a hostile response could try to steer the patch. The scope check, the secret-free check process and the prompt narrow that risk, but they are not a sandbox: patched code still runs on your machine, and a kept patch runs in the agent's own process. Run it in a container without credentials it doesn't need, or require a person to approve each patch.
+- **Outside data reaches the fixer.** The failure report includes HTTP response bodies and runtime values, and the fixer writes code from it. Here every response comes from the recipe's own mock API. Against a real API, a hostile response could try to steer the patch. The scope check stops the obvious payloads (`import os`, `eval`, `__import__`, dunder tricks), and the checks run without API keys in their environment, but none of this is a sandbox. A patch can still use what the tool file already has: a tool that imports `Path` can read any file your user can read, `.env` included, and `get_json` can send data to the provider's host. A kept patch also runs inside the agent's process, which holds the key. Before pointing it at an API you don't control, run it in a container that holds only the recipe and a scoped key, or have a person approve each patch.
 - **Local demo.** `app.py` and the mock API bind to `127.0.0.1` and have no authentication. The live view answers only requests for `127.0.0.1` or `localhost`, and starts runs only from same-origin JSON requests, so other websites can't start runs on your key. Keep it on localhost.
 
 ### Customize it

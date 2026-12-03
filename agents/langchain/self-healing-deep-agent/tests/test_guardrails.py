@@ -184,10 +184,25 @@ def test_patch_may_not_add_risky_imports_or_calls():
     for bad in ("import os\n", "import subprocess\n", "from socket import socket\n"):
         with pytest.raises(PermissionError):
             check_patch_scope(src, bad + src)
-    for bad in ("eval('1')", "__import__('os')", "fetch_pricing.__globals__"):
+    for bad in ("eval('1')", "__import__('os')", "fetch_pricing.__globals__", "__builtins__",
+                "'{0.__globals__}'.format(get_json)", "open('.env')"):
         with pytest.raises(PermissionError):
             check_patch_scope(src, src + f"\n_x = {bad}\n")
-    check_patch_scope(src, "import re\n" + src)              # parsing helpers stay allowed
+    # escapes through modules the file already imports, or that the allowlist trusts
+    with pytest.raises(PermissionError):
+        check_patch_scope(src, "from provider_api.client import os\n" + src)
+    usage = (ROOT / "scenarios" / "working" / "fetch_usage.py").read_text()
+    for bad in ("json.decoder.re", "json.codecs", "_m = json"):
+        with pytest.raises(PermissionError):
+            check_patch_scope(usage, usage + f"\n_x = {bad}\n")
+    with pytest.raises(PermissionError):
+        check_patch_scope(usage, "import pathlib\n" + usage + "\n_x = pathlib.os\n")
+    check_patch_scope(src, "import re\nfrom decimal import Decimal\n" + src)   # parsing helpers stay allowed
+
+
+def test_every_reference_fix_passes_the_scope_check():
+    for broken in (ROOT / "scenarios" / "broken").glob("*.py"):
+        check_patch_scope(broken.read_text(), (ROOT / "scenarios" / "working" / broken.name).read_text())
 
 
 def test_risky_patch_is_rejected_before_save(healer):
