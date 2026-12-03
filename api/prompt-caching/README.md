@@ -11,19 +11,50 @@ timestamp in the system prompt does to the cache. Then it lines the models up in
 and prints the cached input discount of every model in the public catalog. The full walkthrough is on
 [dev.nebius.com](https://dev.nebius.com/cookbook/prompt-caching-token-factory).
 
+## Set your API key
+
+Create a key in the [Token Factory console](https://tokenfactory.nebius.com), then pick one option.
+
+**Option A: a `.env` file (recommended).** The file is git-ignored.
+
+```bash
+cp env.example .env
+```
+
+Open `.env` and replace `your_api_key_here` with your key.
+
+**Option B: one command only.** Put the key in front of the run command in the next section:
+
+```bash
+NEBIUS_API_KEY=your-key uv run measure.py
+```
+
+This is fine for a quick test, but the key lands in your shell history.
+
 ## Run it
+
+You need [uv](https://docs.astral.sh/uv/). It reads the dependencies declared at the top of
+`measure.py`, creates an isolated environment and fetches a suitable Python, so there is nothing to
+install first.
+
+```bash
+uv run --env-file .env measure.py
+```
+
+Leave out `--env-file .env` if you used option B or already exported `NEBIUS_API_KEY`.
+
+<details>
+<summary>Without uv</summary>
 
 Python 3.10 or newer is required.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-export NEBIUS_API_KEY="your-key"
+set -a; . ./.env; set +a
 .venv/bin/python measure.py
 ```
 
-Or put `NEBIUS_API_KEY=your-key` in a `.env` file (git-ignored) and load it with `set -a; . .env; set +a`.
-
-With uv instead: `uv venv --python 3.12 .venv && uv pip install -r requirements.txt`.
+</details>
 
 Environment variables:
 
@@ -130,14 +161,16 @@ measured calls plus about $0.069 for its anti-pattern miss.
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest -q -p no:cacheprovider
+uv run --with-requirements requirements.txt pytest -q -p no:cacheprovider
 ```
+
+Without uv, run `.venv/bin/python -m pytest -q -p no:cacheprovider` after the venv setup above.
 
 Sixteen tests run against a fake client and a fixture catalog. None of them call the network.
 
 ## Troubleshooting
 
-- `error: NEBIUS_API_KEY is not set`, exit code 2: export the key or load your `.env` file into the shell you run from.
+- `error: NEBIUS_API_KEY is not set`, exit code 2: put the key in `.env` and run with `uv run --env-file .env measure.py`, or put `NEBIUS_API_KEY=your-key` in front of the command.
 - `error: AuthenticationError: ...`, exit code 1: the API returned 401. The key is wrong or revoked. Check `NEBIUS_API_KEY`.
 - `error: RateLimitError: ...`, exit code 1: the API returned 429. Wait and rerun. The cached prefix may have been
   evicted by the time you retry, so the first call may miss again.
@@ -161,6 +194,8 @@ Sixteen tests run against a fake client and a fixture catalog. None of them call
 ## Clean up
 
 ```bash
-rm -rf .venv
 rm -f .env
+rm -rf .venv   # only if you used the venv route
 ```
+
+uv keeps its script environments in its own cache. `uv cache clean` removes them.

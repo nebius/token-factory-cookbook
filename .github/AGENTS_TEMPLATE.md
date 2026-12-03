@@ -40,9 +40,12 @@ the version for people.
 ## Steps
 
 1. Check the tools the recipe needs and their minimum versions. If one is
-   missing, **ask the user** before installing it.
+   missing, **ask the user** before installing it. Prefer `uv`: a script with
+   PEP 723 metadata or a `pyproject.toml` runs with `uv run` and needs no
+   install step.
 
-2. Install the recipe's dependencies inside this folder.
+2. Install the recipe's dependencies inside this folder. With `uv run` this
+   happens on the first run, so skip this step.
 
 3. Create `.env` unless it exists.
 
@@ -57,7 +60,8 @@ the version for people.
 5. Run the checks that are free and need no key.
 
 6. **Ask the user** whether you may make the paid requests, and say what they
-   cost. On a yes, run the recipe. On a no, skip to the hand-back and say the
+   cost. On a yes, run the recipe, for example
+   `uv run --env-file .env script.py`. Never put the key in the command. On a no, skip to the hand-back and say the
    paid run was not made.
 
 7. Compare the output with what a working run prints.

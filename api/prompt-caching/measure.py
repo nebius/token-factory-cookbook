@@ -1,3 +1,9 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#     "openai>=2.48.0,<3",
+# ]
+# ///
 """Measure prompt caching on Nebius Token Factory.
 
 For every model in NEBIUS_MODEL (comma separated), phase 1 sends one warm-up call
