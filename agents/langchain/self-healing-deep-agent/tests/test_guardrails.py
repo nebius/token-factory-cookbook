@@ -196,8 +196,23 @@ def test_patch_may_not_add_risky_imports_or_calls():
         with pytest.raises(PermissionError):
             check_patch_scope(usage, usage + f"\n_x = {bad}\n")
     with pytest.raises(PermissionError):
-        check_patch_scope(usage, "import pathlib\n" + usage + "\n_x = pathlib.os\n")
-    check_patch_scope(src, "import re\nfrom decimal import Decimal\n" + src)   # parsing helpers stay allowed
+        check_patch_scope(src, "import urllib.parse\n" + src + "\n_x = urllib.request\n")
+    # eval in disguise: string annotations, attribute walks in format strings
+    for bad in ("import typing\n", "from string import Formatter\n", "import functools\n"):
+        with pytest.raises(PermissionError):
+            check_patch_scope(src, bad + src)
+    for bad in ("'{0.f}'.format(get_json)", "'{a}'.format_map({})", "b'__globals__'"):
+        with pytest.raises(PermissionError):
+            check_patch_scope(src, src + f"\n_x = {bad}\n")
+
+
+def test_scope_check_never_imports_what_a_patch_names():
+    src = WORKING.read_text()
+    with pytest.raises(PermissionError):
+        check_patch_scope(src, "import antigravity\n" + src)
+    assert "antigravity" not in sys.modules
+    check_patch_scope(src, "import re\nfrom decimal import Decimal\nimport urllib.parse\n" + src
+                      + "\n_x = (re.sub(',', '', '1,240'), urllib.parse.quote('a'), f'{1:,}')\n")   # still allowed
 
 
 def test_every_reference_fix_passes_the_scope_check():

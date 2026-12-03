@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import ast
 import difflib
-import inspect
 import json
 import os
 import shutil
@@ -325,69 +324,85 @@ def apply_edits(source: str, edits: list) -> str:
     return source
 
 
-# A patch fixes a bug in place. It may not reach for new capabilities: no new imports beyond
-# these parsing helpers, no modules reached through other modules (pathlib.os), no module
-# objects passed around, and no dynamic code, dunder names or dunder strings the file didn't
-# already use. This stops the obvious payloads a misled fixer would write. It is not a sandbox
-# (see "Outside data reaches the fixer" in the README).
-SAFE_NEW_IMPORTS: dict[str, frozenset | None] = {   # None: any name that isn't itself a module
-    **dict.fromkeys(("re", "json", "csv", "math", "decimal", "datetime", "collections", "itertools",
-                     "functools", "typing", "string", "statistics", "urllib.parse")),
-    "provider_api.client": frozenset({"get_json", "ProviderError", "RequestError", "RateLimitError",
-                                      "ServerError", "AuthError"}),
-}
+# A patch fixes a bug in place. It may not reach for new capabilities. Only names on this list
+# may be newly imported or used from a module; nothing else from a module is reachable, no module
+# object may be passed around, and no dynamic code, dunder names, dunder strings or str.format
+# (which can walk attributes) the file didn't already use. The check reads the code's syntax
+# tree only: it never imports what a patch names. It stops the obvious payloads a misled fixer
+# would write. It is not a sandbox (see "Outside data reaches the fixer" in the README).
+SAFE_NEW_IMPORTS: dict[str, frozenset] = {k: frozenset(v) for k, v in {
+    "re": ("sub", "match", "fullmatch", "search", "findall", "split", "escape", "IGNORECASE"),
+    "json": ("loads", "dumps", "JSONDecodeError"),
+    "csv": ("DictWriter", "DictReader", "writer", "reader"),
+    "math": ("isclose", "isfinite", "floor", "ceil", "fsum"),
+    "decimal": ("Decimal", "InvalidOperation", "ROUND_HALF_UP"),
+    "datetime": ("date", "datetime", "timedelta", "timezone"),
+    "collections": ("defaultdict", "Counter"),
+    "itertools": ("chain", "islice"),
+    "statistics": ("mean", "median"),
+    "urllib.parse": ("quote", "unquote", "urlencode"),
+    "provider_api.client": ("get_json", "ProviderError", "RequestError", "RateLimitError",
+                            "ServerError", "AuthError"),
+}.items()}
 RISKY_NAMES = frozenset({"exec", "eval", "compile", "__import__", "globals", "locals", "vars",
                          "getattr", "setattr", "delattr", "breakpoint", "input", "open"})
+RISKY_ATTRS = frozenset({"format", "format_map"})
 
 
-def _module(dotted: str):
-    import importlib
-    try:
-        return importlib.import_module(dotted)
-    except Exception:
-        return None
-
-
-def _scan_patch(source: str) -> set:
-    """Everything in a file that could give a patch a new capability."""
+def _scan_patch(source: str) -> set[str]:
+    """Everything in a file that could give a patch a new capability, as comparable strings."""
     tree = ast.parse(source)
-    found, bound = set(), {}                 # bound: local name -> module it refers to
+    found, bound, imported = set(), {}, set()     # bound: local name -> module it refers to
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
                 found.add(f"import {a.name}")
+                imported.add(a.name)
                 bound[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
         elif isinstance(node, ast.ImportFrom):
             mod = "." * node.level + (node.module or "")
-            for a in node.names:
-                found.add(f"from {mod} import {a.name}")
+            found |= {f"from {mod} import {a.name}" for a in node.names}
         elif isinstance(node, ast.Name) and (node.id in RISKY_NAMES or node.id.startswith("__")):
             found.add(node.id)
-        elif isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            found.add(node.attr)
-        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and "__" in node.value:
+        elif isinstance(node, ast.Attribute) and (node.attr.startswith("__") or node.attr in RISKY_ATTRS):
+            found.add(f".{node.attr}")
+        elif isinstance(node, ast.Constant) and isinstance(node.value, (str, bytes)) and (
+                ("__" if isinstance(node.value, str) else b"__") in node.value):
             found.add(f"string {node.value!r}")
-    chain_roots = set()
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Attribute):
+    roots = set()
+    inner = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
+    for node in ast.walk(tree):                   # module.attr: which module, which attribute
+        if not isinstance(node, ast.Attribute) or id(node) in inner:   # whole chains only
             continue
-        parts, value = [node.attr], node.value
+        attrs, value = [node.attr], node.value
         while isinstance(value, ast.Attribute):
-            parts.insert(0, value.attr)
+            attrs.insert(0, value.attr)
             value = value.value
-        if isinstance(value, ast.Name) and value.id in bound:
-            chain_roots.add(id(value))
-            obj, path = _module(bound[value.id]), bound[value.id]
-            for attr in parts:               # json.decoder, pathlib.os: a module behind a module
-                if obj is None:
-                    break
-                path, obj = f"{path}.{attr}", getattr(obj, attr, None)
-                if inspect.ismodule(obj) and f"import {path}" not in found:
-                    found.add(f"module {path}")
-    for node in ast.walk(tree):              # a module used as a value: m = pathlib; m.os
-        if isinstance(node, ast.Name) and node.id in bound and id(node) not in chain_roots:
+        if not (isinstance(value, ast.Name) and value.id in bound):
+            continue
+        roots.add(id(value))
+        dotted = [bound[value.id], *attrs]
+        for k in range(len(dotted) - 1, 0, -1):   # longest prefix this file imports as a module
+            module = ".".join(dotted[:k])
+            if module in imported or k == 1:
+                found.add(f"use {module}.{dotted[k]}")
+                break
+    for node in ast.walk(tree):                   # a module used as a value: m = json; m.decoder
+        if isinstance(node, ast.Name) and node.id in bound and id(node) not in roots:
             found.add(f"module value {node.id}")
     return found
+
+
+def _allowed(item: str) -> bool:
+    if item.startswith("import "):
+        return item.removeprefix("import ") in SAFE_NEW_IMPORTS
+    if item.startswith(("from ", "use ")):
+        if item.startswith("from "):
+            mod, _, name = item.removeprefix("from ").partition(" import ")
+        else:
+            mod, _, name = item.removeprefix("use ").rpartition(".")
+        return name in SAFE_NEW_IMPORTS.get(mod, ())
+    return False
 
 
 def check_patch_scope(old: str, new: str) -> None:
@@ -395,17 +410,7 @@ def check_patch_scope(old: str, new: str) -> None:
         before = _scan_patch(old)
     except SyntaxError:      # repairing a file that doesn't compile: judge the patch on its own
         before = set()
-    added = []
-    for item in sorted(_scan_patch(new) - before):
-        if item.startswith(("import ", "from ")):
-            mod, _, name = item.removeprefix("from ").removeprefix("import ").partition(" import ")
-            allowed = SAFE_NEW_IMPORTS.get(mod, frozenset())
-            if not name and mod in SAFE_NEW_IMPORTS:
-                continue
-            if name and (name in (allowed or ()) or (allowed is None and not inspect.ismodule(
-                    getattr(_module(mod), name, None)))):
-                continue
-        added.append(item)
+    added = sorted(i for i in _scan_patch(new) - before if not _allowed(i))
     if added:
         raise PermissionError(f"a repair may not add {'; '.join(added)}. Fix the bug with plain code; "
                               f"allowed new imports: {', '.join(sorted(SAFE_NEW_IMPORTS))}")
