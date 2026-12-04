@@ -53,7 +53,7 @@ Prefer a notebook? Open the [native API example](api/api_native.ipynb). For mode
 | Run a complete application | [Applications and demos](apps/README.md) |
 | Connect a framework or external tool | [Integrations](integrations/README.md) |
 | Use Token Factory in a coding agent | [Coding agents](coding/README.md) |
-| Evaluate model behavior | [Inspect AI evaluation](evaluations/inspect-ai/README.md) |
+| Evaluate model behavior | [Inspect AI evaluation](evaluations/inspect-ai/README.md) · [IFBench speed run](evaluations/ifbench-speed-run/README.md) |
 | Adapt a model to your task | [Post-training](post-training/README.md) · [Distillation](distillation/README.md) |
 | Follow a guided session | [Workshops](workshops/README.md) · [Office hours](office-hours/README.md) |
 | Explore vision, images, and creative examples | [Creative examples](fun/README.md) |
