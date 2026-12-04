@@ -41,7 +41,9 @@ def test_direct_sends_the_user_prompt_and_returns_the_last_message():
     answer = asyncio.run(director.direct(agent))
     assert answer == "Opened VER and NOR."
     assert agent.requests == [{"messages": [{"role": "user", "content": director.USER_PROMPT}]}]
-    assert agent.config == {"recursion_limit": 60}
+    assert agent.config == {"recursion_limit": 200}
+    assert asyncio.run(director.direct(agent, max_steps=5)) == "Opened VER and NOR."
+    assert agent.config == {"recursion_limit": 5}
 
 
 def test_run_prints_the_marker_without_touching_the_network(monkeypatch, capsys):

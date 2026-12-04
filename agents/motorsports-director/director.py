@@ -53,10 +53,17 @@ def parse_point(value: str) -> tuple[int, int]:
 def build_model():
     from langchain_openai import ChatOpenAI
 
+    api_key = os.environ.get("NEBIUS_API_KEY", "").strip()
+    if not api_key:
+        # Without this the run dies on a bare KeyError long after loading the MCP tools.
+        raise SystemExit(
+            "NEBIUS_API_KEY is not set. Add your Token Factory key after NEBIUS_API_KEY= in .env, "
+            "then run: set -a && . ./.env && set +a"
+        )
     return ChatOpenAI(
         model=os.environ.get("NEBIUS_MODEL", DEFAULT_MODEL),
         base_url=os.environ.get("NEBIUS_BASE_URL", DEFAULT_BASE_URL),
-        api_key=os.environ["NEBIUS_API_KEY"],
+        api_key=api_key,
         temperature=0,
         max_tokens=40000,
     )
@@ -90,20 +97,35 @@ def multiviewer_is_up(address=MULTIVIEWER_ADDRESS, timeout: float = 2.0) -> bool
         return False
 
 
-async def direct(agent, user_prompt: str = USER_PROMPT, max_steps: int = 60) -> str:
-    result = await agent.ainvoke(
-        {"messages": [{"role": "user", "content": user_prompt}]}, config={"recursion_limit": max_steps}
-    )
+async def direct(agent, user_prompt: str = USER_PROMPT, max_steps: int | None = None) -> str:
+    from langgraph.errors import GraphRecursionError
+
+    # A busy session needs more than one step per driver; 60 ran out mid-grid.
+    steps = max_steps or int(os.environ.get("DIRECTOR_MAX_STEPS", "200"))
+    print(f"Running the agent loop (up to {steps} steps, one tool call at a time)...")
+    try:
+        result = await agent.ainvoke(
+            {"messages": [{"role": "user", "content": user_prompt}]}, config={"recursion_limit": steps}
+        )
+    except GraphRecursionError:
+        return f"Stopped at the {steps}-step cap before the agent finished. Raise DIRECTOR_MAX_STEPS and run again."
     return result["messages"][-1].content
 
 
 async def check(model=None, tools=None, is_up=multiviewer_is_up) -> int:
     """Check the three things the director needs, without directing anything."""
+    print("Checking the director's three dependencies. Nothing on screen changes.")
+    if tools is None:
+        print("Starting the mvf1 MCP server and loading its tools...")
     tools = tools if tools is not None else await load_tools()
     print(f"tools from mvf1: {len(tools)}")
+    if model is None:
+        print("Connecting to Token Factory...")
     model = model if model is not None else build_model()
+    print("Sending one short paid request to the model...")
     reply = await model.ainvoke("Reply with the single word: ready")
     print(f"Token Factory model: {str(reply.content).strip()[:40]}")
+    print("Looking for MultiViewer on localhost:10101...")
     up = is_up()
     print(f"MultiViewer: {'running' if up else 'not running on localhost:10101'}")
     return 0 if up else 2
@@ -112,14 +134,20 @@ async def check(model=None, tools=None, is_up=multiviewer_is_up) -> int:
 async def run(agent=None, tools=None, is_up=multiviewer_is_up) -> int:
     top_left = parse_point(os.environ.get("SCREEN_TOP_LEFT", "0,0"))
     bottom_right = parse_point(os.environ.get("SCREEN_BOTTOM_RIGHT", "1920,1080"))
+    print(f"Motorsports Director: tiling into {top_left} to {bottom_right}, model {os.environ.get('NEBIUS_MODEL', DEFAULT_MODEL)}")
+    print("Checking for MultiViewer on localhost:10101...")
     if not is_up():
         # Without this check the agent keeps asking for live timing and never stops.
         print("MultiViewer is not running on localhost:10101. Open it, start a session and its Live Timing, then run this again.")
         return 2
+    print("MultiViewer is up. Players it is showing will move as the director works.")
     if agent is None:
+        print("Starting the mvf1 MCP server and loading its tools...")
         tools = tools if tools is not None else await load_tools()
         print(f"tools from mvf1: {len(tools)}")
+        print("Building the director agent...")
         agent = build_agent(build_model(), tools, system_prompt(top_left, bottom_right))
+    print("Sending the director prompt to Token Factory...")
     answer = await direct(agent)
     print(f"Director response: {answer}")
     return 0
