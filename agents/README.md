@@ -31,6 +31,7 @@ Build agents with open models on Nebius Token Factory. Choose a starter example 
 | Agent                                     | Description                                             | Tech Stack                        |
 | ----------------------------------------- | ------------------------------------------------------- | --------------------------------- |
 | [Agno multi agent](agno-agents-examples/) | Multiple agents working together to do finance research | Agno + Duckduckgo + Yahoo Finance |
+| [Vintage Parts Search](vintage-parts-search/) | Have Hermes Agent build and use its own skill for finding vintage car parts | Hermes Agent + Tavily + Kimi K3 |
 | [Motorsports Director](motorsports-director/) | Keep an onboard video player open for every F1 driver on a flying lap, using live timing through MCP | LangChain deepagents + mvf1 + MultiViewer |
 | [Customer Support Resolution Agent](langchain/customer_support_resolution_agent/) | Resolve support questions with order lookup, policy RAG, and human ticket escalation | LangChain + Nebius TF + FAISS + Streamlit |
 | [LangChain Data Agent PoC](langchain/langchain_data_agent_poc/) | Ask natural language questions over sample business data with safe SQL and charts | LangChain + LangGraph + Nebius TF + SQLite + Streamlit |
