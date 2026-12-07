@@ -2,6 +2,8 @@
 
 Qwen Code already supports custom OpenAI-compatible providers. This recipe configures that existing path for Token Factory's **Chat Completions** interface; it does not add a provider preset, adapter, or stateful Responses integration.
 
+Setting this up with a coding agent? Point it at [AGENTS.md](AGENTS.md). For a free dry run, start with [Validate offline](#validate-offline); it needs only Node.js and changes no user settings.
+
 ## Prerequisites
 
 - Node.js 22 or newer
@@ -16,10 +18,16 @@ npm install -g @qwen-code/qwen-code@latest
 
 ## Configure
 
-1. Export your key in the shell. Keep it out of `settings.json`:
+1. Create a local environment file, then open `.env` yourself and add your key after `NEBIUS_API_KEY=`. Keep it out of `settings.json`:
 
    ```bash
-   export NEBIUS_API_KEY="your-token-factory-key"
+   [ -f .env ] || cp env.example .env
+   ```
+
+   Load it into the shell that will start Qwen Code:
+
+   ```bash
+   set -a; . ./.env; set +a
    ```
 
 2. Merge [`settings.json`](settings.json) into `~/.qwen/settings.json`. If you do not have a Qwen Code settings file yet:
@@ -38,9 +46,9 @@ npm install -g @qwen-code/qwen-code@latest
    qwen
    ```
 
-4. Run `/doctor` to inspect configuration. Use `/model` and select **Kimi K2.7 Code (Nebius Token Factory)** if another model is active.
+4. Run `/doctor` to inspect configuration. Use `/model` and select **GPT OSS 120B (Nebius Token Factory)** if another model is active.
 
-The model ID in this recipe was present in the public Token Factory catalog when the recipe was tested. Model availability changes: check `GET https://api.tokenfactory.nebius.com/v1/models` and replace both the provider `id` and `model.name` together if it is no longer returned.
+The model ID in this recipe was present in the public Token Factory catalog when the recipe was tested. Before sending a paid request, check `GET https://api.tokenfactory.nebius.com/v1/models`. If it is no longer returned, choose a replacement and update both the provider `id` and `model.name` together. The offline checks below do not verify current availability or a live coding session.
 
 ## What the configuration means
 

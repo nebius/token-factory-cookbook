@@ -10,7 +10,7 @@ Runnable examples for building applications with open models on [Nebius Token Fa
 
 ## Start building
 
-**New to Token Factory?** Follow the [quick tour](start-here/README.md) and [environment setup](start-here/setup.md). Each recipe has its own dependencies and run instructions.
+**New to Token Factory?** Follow the [quick tour](start-here/README.md) and [environment setup](start-here/setup.md). Each recipe has its own dependencies and run instructions. Using a coding agent? Point it at [AGENTS.md](AGENTS.md).
 
 ```bash
 git clone https://github.com/nebius/token-factory-cookbook.git
@@ -46,13 +46,14 @@ Prefer a notebook? Open the [native API example](api/api_native.ipynb). For mode
 | Make API calls and connect SDKs | [APIs](api/README.md) |
 | Choose and run an open model | [Model guides](models/README.md) |
 | Compare models on your own prompt | [Comparing models](api/comparing-models/README.md) |
+| Cut input cost with prompt caching | [Prompt caching](api/prompt-caching/README.md) |
 | Build an agent or a team of agents | [Agents](agents/README.md) |
 | Give models tools and functions | [Tool calling](tool-calling/README.md) |
 | Search and answer over your data | [Retrieval and RAG](rag/README.md) |
 | Run a complete application | [Applications and demos](apps/README.md) |
 | Connect a framework or external tool | [Integrations](integrations/README.md) |
 | Use Token Factory in a coding agent | [Coding agents](coding/README.md) |
-| Evaluate model behavior | [Inspect AI evaluation](evaluations/inspect-ai/README.md) |
+| Evaluate model behavior | [Inspect AI evaluation](evaluations/inspect-ai/README.md) · [IFBench speed run](evaluations/ifbench-speed-run/README.md) |
 | Adapt a model to your task | [Post-training](post-training/README.md) · [Distillation](distillation/README.md) |
 | Follow a guided session | [Workshops](workshops/README.md) · [Office hours](office-hours/README.md) |
 | Explore vision, images, and creative examples | [Creative examples](fun/README.md) |
@@ -63,6 +64,8 @@ Prefer a notebook? Open the [native API example](api/api_native.ipynb). For mode
 | --- | --- | --- |
 | [OpenCrewBot](agents/mastra/opencrewbot/) | A chat app with model-specific bots, tools, memory, and shared rooms | Mastra · Next.js |
 | [Splitter Lite](apps/splitter-lite/) | A receipt reader that splits bills with vision and calculator tools | Nemotron 3.5 Super VL · Next.js |
+| [Footnote](apps/footnote/) | A report analyst that builds a sourced spreadsheet model from a PDF and checks the report's claims | Inkling 2 Small · Next.js |
+| [Pantry](apps/pantry/) | A shared-home grocery agent that each member's own agent joins over MCP, with nobody charged until everyone approves their share | Kimi K3.1 Pro · FastAPI · MCP |
 | [KubeTrace AI](agents/kubetrace-ai/) | A Kubernetes incident investigation and repair workflow with review controls | Beam · Python · React |
 | [Deep research agent](agents/langchain/deep-agent-example-1/) | A research workflow with planning and web search | LangChain · Tavily |
 | [Internal support agent](rag/support-agent-weaviate/) | A support workflow with retrieval and external tools | LangGraph · Weaviate |

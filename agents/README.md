@@ -31,6 +31,8 @@ Build agents with open models on Nebius Token Factory. Choose a starter example 
 | Agent                                     | Description                                             | Tech Stack                        |
 | ----------------------------------------- | ------------------------------------------------------- | --------------------------------- |
 | [Agno multi agent](agno-agents-examples/) | Multiple agents working together to do finance research | Agno + Duckduckgo + Yahoo Finance |
+| [Vintage Parts Search](vintage-parts-search/) | Have Hermes Agent build and use its own skill for finding vintage car parts | Hermes Agent + Tavily + Kimi K3 |
+| [Motorsports Director](motorsports-director/) | Keep an onboard video player open for every F1 driver on a flying lap, using live timing through MCP | LangChain deepagents + mvf1 + MultiViewer |
 | [Customer Support Resolution Agent](langchain/customer_support_resolution_agent/) | Resolve support questions with order lookup, policy RAG, and human ticket escalation | LangChain + Nebius TF + FAISS + Streamlit |
 | [LangChain Data Agent PoC](langchain/langchain_data_agent_poc/) | Ask natural language questions over sample business data with safe SQL and charts | LangChain + LangGraph + Nebius TF + SQLite + Streamlit |
 | [Meeting Briefing Agent](langchain/meeting_briefing_agent/) | Research a company and generate a cited pre-meeting brief with iterative gap analysis | LangChain + LangGraph + Nebius TF + Tavily + Streamlit |
@@ -40,6 +42,7 @@ Build agents with open models on Nebius Token Factory. Choose a starter example 
 | [OpenDuet](mastra/openduet/) | A proactive agent app on open models: bots send a morning brief, check your connected apps while you're away, and wait for your OK before they send, post or pay | Mastra + Nebius TF + Tavily + Browserbase + Composio + Next.js |
 | [Jev-Style Typed Decision Model](jev-style-decision-model-glm/) | Typed, probabilistic decisions (route, yes/no, score) read from GLM-5.3 Flash logprobs, with rotation debiasing and a confidence gate for human escalation | Nebius TF (GLM-5.3 Flash) + OpenAI SDK |
 | [KubeTrace AI: Kubernetes incident repair with Beam](kubetrace-ai/) | Investigate a checkout failure, patch code, run sandboxed tests and verify a deployed repair with hidden checks | Beam + Nebius TF + OpenAI SDK + Kubernetes |
+| [Self-healing Deep Agent](langchain/self-healing-deep-agent/) | A cost-report agent that repairs its own broken tools behind tests, replay and rollback, and knows when to retry, fix its arguments or stop instead, with a 9-situation benchmark against a plain Deep Agent | LangChain Deep Agents + Nebius TF (DeepSeek V4.1 Flash) |
 | [Python AI Agent With Reflection Beam](beam-python-ai-agent/) | A data analyst agent: Beam answers business questions about a sales CSV by writing and running pandas code through tool calls, with per-run cost tracking and a reasoning-effort sweep | Nebius TF (Reflection Beam) + OpenAI SDK + pandas |
 
 ## Agents by framework
@@ -84,6 +87,7 @@ Browse the [LangChain examples](langchain/README.md).
 | [Deep Agent Example 2](langchain/deep-agent-example-1/tavily_agent.py) | A Tavily-powered web research variant | LangChain deepagents · Nebius TF · Tavily |
 | [Competitive Intelligence Agent](langchain/competitive-intelligence-agent/) | Single-company input → 2-3 competitors picked automatically → pricing/news/sentiment sub-agents → synthesized markdown brief, streamed live in the terminal | LangChain deepagents · Nebius TF · Tavily |
 | [Deep PR Reviewer](langchain/pr-review-bot/) | Self-hosted GitHub webhook service that reviews pull requests with correctness and security sub-agents, validates every finding against the diff, and posts a walkthrough plus inline comments | LangChain deepagents · Nebius TF · FastAPI |
+| [Self-healing Deep Agent](langchain/self-healing-deep-agent/) | Repairs its own broken tools through a `tool-fixer` sub-agent, keeps a patch only if the tool's tests pass and the failed call replays, and retries, corrects or stops on failures that aren't code bugs | LangChain deepagents · langchain-nebius · Nebius TF |
 
 **LangChain agents**
 
