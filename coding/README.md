@@ -19,12 +19,13 @@ References:
   - [Codex](#codex)
   - [OpenCode](#opencode)
   - [Factory Droid](#factory-droid)
+  - [Qwen Code](#qwen-code)
 - [Proxies](#proxies)
 
 ## Prerequisites
 
 - A [Token Factory](https://tokenfactory.nebius.com/) account and API key.
-- A supported coding agent installed (Cursor, Cline, Claude Code, Codex, OpenCode, or Factory Droid).
+- A supported coding agent installed (Cursor, Cline, Claude Code, Codex, OpenCode, Factory Droid, or Qwen Code).
 
 ## Top Coding Models @ Token Factory
 
@@ -34,7 +35,6 @@ For **Kimi K3.1 Pro**, start with the [Python quickstart](../models/kimi-k3.1-pr
 | --- | --- | --- |
 | `zai-org/GLM-5.3-Flash` | 1 M | 320 B (18 B active) |
 | `moonshotai/Kimi-K3` | 1M | 2.8T (104B active) |
-| `moonshotai/Kimi-K2.7-Code` | 256K | 1T (32B active) |
 | `zai-org/GLM-5.2` | 1M | 753B (17B active) |
 | `MiniMaxAI/MiniMax-M3` | 1M | 428B (23B active) |
 
@@ -49,6 +49,7 @@ For **Kimi K3.1 Pro**, start with the [Python quickstart](../models/kimi-k3.1-pr
 | Codex | - | - | ✅ | [instructions](#codex) |
 | OpenCode | ✅ | ✅ | ✅ | [instructions](opencode.md) |
 | Factory Droid | - | ✅ | - | [instructions](factory-droid/README.md) |
+| Qwen Code | - | ✅ | - | [instructions](qwen-code/) |
 
 
 ## Cursor
@@ -99,3 +100,7 @@ These proxies support connecting coding agents to Token Factory.
 | Claude Codex proxy server | Claude Code, Codex | [GitHub](https://github.com/KiranChilledOut/claude-codex-nebius-proxy) |
 | Nebius TF Relay | Claude Code, Codex, OpenCode | [Nebius TF Relay](https://nebius-tf-relay.vercel.app/) · [how to video](https://www.youtube.com/watch?v=u8c_exTe2To) |
 
+
+## Qwen Code
+
+Use the [OpenAI-compatible setup recipe](qwen-code/) to connect Qwen Code to Token Factory and validate the configuration offline.
