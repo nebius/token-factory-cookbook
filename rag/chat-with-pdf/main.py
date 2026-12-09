@@ -38,11 +38,21 @@ def live_text_models() -> list[str]:
         if (model.get("architecture") or {}).get("modality", "").endswith("->text")
     )
 
+def build_index(documents, embedding_model: str = "Qwen/Qwen3-Embedding-8B") -> VectorStoreIndex:
+    """Build a VectorStoreIndex from documents using the specified embedding model."""
+    embed_model = NebiusEmbedding(
+        model_name=embedding_model,
+        api_key=os.getenv("NEBIUS_API_KEY")
+    )
+
+    return VectorStoreIndex.from_documents(
+        documents,
+        embed_model=embed_model
+    )
 
 def run_rag_completion(
-    documents,
+    index,
     query_text: str,
-    embedding_model: str = "Qwen/Qwen3-Embedding-8B",
     generative_model: str = DEFAULT_MODEL
 ) -> str:
     """Run RAG completion using Nebius models."""
@@ -51,16 +61,10 @@ def run_rag_completion(
         api_key=os.getenv("NEBIUS_API_KEY")
     )
 
-    embed_model = NebiusEmbedding(
-        model_name=embedding_model,
-        api_key=os.getenv("NEBIUS_API_KEY")
-    )
-    
-    Settings.llm = llm
-    Settings.embed_model = embed_model
-    
-    index = VectorStoreIndex.from_documents(documents)
-    response = index.as_query_engine(similarity_top_k=5).query(query_text)
+    response = index.as_query_engine(
+                    similarity_top_k=5,
+                    llm=llm
+                ).query(query_text)
     
     return str(response)
 
@@ -74,7 +78,7 @@ def display_pdf_preview(pdf_file):
         base64_pdf = base64.b64encode(pdf_file.getvalue()).decode('utf-8')
         
         # Display PDF using HTML iframe
-        pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="500" type="application/pdf"></iframe>'
+        pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="100" type="application/pdf"></iframe>'
         st.sidebar.markdown(pdf_display, unsafe_allow_html=True)
         
         return True
@@ -145,6 +149,9 @@ def main():
                 shutil.rmtree(st.session_state.temp_dir)
                 st.session_state.temp_dir = None
             st.session_state.current_pdf = None
+            # Clear index and documents from session state
+            st.session_state.pop("index", None)
+            st.session_state.pop("documents", None)
             st.rerun()
     
     st.caption("Powered by Nebius AI")
@@ -176,7 +183,10 @@ def main():
         # Handle PDF upload and processing
         if uploaded_file is not None:
             if uploaded_file != st.session_state.current_pdf:
-                st.session_state.current_pdf = uploaded_file
+                st.session_state.docs_loaded = False
+                st.session_state.current_pdf = None
+                st.session_state.pop("index", None)
+                st.session_state.pop("documents", None)
                 try:
                     if not os.getenv("NEBIUS_API_KEY"):
                         st.error("Missing Nebius API key")
@@ -191,16 +201,29 @@ def main():
                     file_path = os.path.join(st.session_state.temp_dir, uploaded_file.name)
                     with open(file_path, "wb") as f:
                         f.write(uploaded_file.getbuffer())
+
+                    # Display PDF preview before start
+                    display_pdf_preview(uploaded_file)
                     
                     with st.spinner("Loading PDF..."):
                         # Load documents from temp directory
                         documents = SimpleDirectoryReader(st.session_state.temp_dir).load_data()
-                        st.session_state.docs_loaded = True
                         st.session_state.documents = documents
                         st.success("✓ PDF loaded successfully")
-                        
-                        # Display PDF preview
-                        display_pdf_preview(uploaded_file)
+
+                    with st.spinner("Embedding PDF..."):
+                        # Build Embedding Index one time after upload PDF                       
+                        index = build_index(
+                                                    documents,
+                                                    "Qwen/Qwen3-Embedding-8B" # Fixed embedding model
+                                                ) 
+                        st.session_state.index = index
+                        st.success("✓ PDF embedded successfully")
+
+                    # Initialize session state after chat is ready to start
+                    st.session_state.docs_loaded = True
+                    st.session_state.current_pdf = uploaded_file
+                    st.success("✓ PDF processed successfully. Ready to chat!")
                 except Exception as e:
                     st.error(f"Error: {str(e)}")
     
@@ -228,9 +251,8 @@ def main():
             with st.spinner("Thinking..."):
                 try:
                     response = run_rag_completion(
-                        st.session_state.documents,
+                        st.session_state.index,
                         prompt,
-                        "Qwen/Qwen3-Embedding-8B",  # Fixed embedding model
                         generative_model
                     )
                     st.session_state.messages.append({"role": "assistant", "content": response})
