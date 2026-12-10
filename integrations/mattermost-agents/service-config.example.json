@@ -3,6 +3,6 @@
   "type": "openaicompatible",
   "apiURL": "https://api.tokenfactory.nebius.com/v1",
   "apiKey": "<NEBIUS_API_KEY>",
-  "defaultModel": "moonshotai/Kimi-K2.7-Code",
+  "defaultModel": "moonshotai/Kimi-K3",
   "useResponsesAPI": false
 }

@@ -56,7 +56,7 @@ The important provider fields are:
 The example selects:
 
 ```text
-nebius-token-factory/moonshotai/Kimi-K2.6
+nebius-token-factory/moonshotai/Kimi-K3
 ```
 
 ## 3. Verify configuration before starting the gateway
@@ -88,19 +88,20 @@ enabling the model in unattended agents.
 
 ## Model lifecycle note
 
-These example IDs were present with `active` status in the public catalog when
-this recipe was last verified:
+The example registers these IDs:
 
 | Model | Token Factory model ID |
 | --- | --- |
-| Kimi K2.6 | `moonshotai/Kimi-K2.6` |
+| Kimi K3 | `moonshotai/Kimi-K3` |
 | DeepSeek V4 Flash | `deepseek-ai/DeepSeek-V4-Flash` |
-| GLM 5.1 | `zai-org/GLM-5.1` |
+| GLM 5.3 | `zai-org/GLM-5.3` |
 
-Kimi K2.6 and GLM 5.1 both had public `active` status on 2026-08-13. This recipe
-retains both IDs and does not infer a deprecation or replacement from an
-unconfirmed lifecycle signal. Re-check the public catalog and your account
-before deploying or changing a production default; use the exact case-sensitive
+Token Factory has since deprecated Kimi K2.6 and GLM 5.1 (see the
+[November 2026](https://docs.tokenfactory.nebius.com/november-2026-deprecation-notice.md)
+and [December 2026](https://docs.tokenfactory.nebius.com/model-deprecations-december-2026.md)
+notices). On 2026-12-10 this example moved to the replacements those notices
+name, Kimi K3 and GLM 5.3, both with public `active` status that day.
+Re-check the public catalog and your account before deploying or changing a production default; use the exact case-sensitive
 ID returned there.
 
 ## Updating the default model

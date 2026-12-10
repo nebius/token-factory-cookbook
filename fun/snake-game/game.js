@@ -625,7 +625,7 @@ function filterTextModels(models) {
             // usable for this game. Exclude pure image/audio generation
             // (e.g. "text->image", "->audio", "text->audio").
             // NOTE: do NOT require exact "text->text" — that wrongly drops
-            // vision text LLMs like moonshotai/Kimi-K2.6 ("text+image->text").
+            // vision text LLMs like moonshotai/Kimi-K3 ("text+image->text").
             return /->\s*text\b/.test(model.architecture.modality);
         }
 

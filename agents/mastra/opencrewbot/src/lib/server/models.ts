@@ -3,29 +3,24 @@
 // with NEBIUS_API_KEY set, the live Token Factory list decides what's available.
 import type { ModelOption } from "@/lib/shared/types";
 
-export const DEFAULT_MODEL = "MiniMaxAI/MiniMax-M3";
+export const DEFAULT_MODEL = "MiniMaxAI/MiniMax-M3.1-Flash";
 
 type Row = [id: string, context: number, tools: boolean, reasoning: boolean, vision: boolean, inPerM: number, outPerM: number];
 
 const STATIC: Row[] = [
-  ["MiniMaxAI/MiniMax-M3", 1048576, true, true, false, 0.3, 1.2],
+  ["MiniMaxAI/MiniMax-M3.1-Flash", 1048576, true, true, true, 0.15, 0.6],
   ["deepseek-ai/DeepSeek-V4-Flash-0731", 1024000, true, true, false, 0.14, 0.28],
   ["deepseek-ai/DeepSeek-V4.1-Flash", 1048000, true, true, true, 0.3, 1.2],
-  ["deepseek-ai/DeepSeek-V4-Pro", 1048576, true, true, false, 1.75, 3.5],
-  ["Qwen/Qwen3.5-397B-A17B", 262144, true, true, false, 0.6, 3.6],
+  ["deepseek-ai/DeepSeek-V4-Pro-0813", 1048576, true, true, false, 1.32, 3.96],
   ["Qwen/Qwen3.8-27B", 262144, true, true, false, 0.45, 3],
   ["Qwen/Qwen3-235B-A22B-Instruct-2507", 262144, true, false, false, 0.2, 0.6],
   ["Qwen/Qwen3-30B-A3B-Instruct-2507", 262144, true, false, false, 0.1, 0.3],
   ["zai-org/GLM-5.3", 1024000, true, true, false, 1.4, 4.4],
   ["zai-org/GLM-5.3-Flash", 1024000, true, true, false, 0.15, 0.5],
   ["moonshotai/Kimi-K3", 1048576, true, true, false, 3, 15],
-  ["moonshotai/Kimi-K2.7-Code", 262144, true, true, false, 0.95, 4],
   ["nvidia/Nemotron-3_5-Lightning", 1048576, true, true, false, 0.06, 0.24],
-  ["nvidia/nemotron-3-super-120b-a12b", 262144, true, true, false, 0.3, 0.9],
-  ["nvidia/Nemotron-3-Ultra-550b-a55b", 1048576, true, true, false, 1, 3],
+  ["nvidia/Nemotron-3.5-Super-VL", 1048576, true, true, true, 0.3, 0.9],
   ["openai/gpt-oss-120b", 131072, true, true, false, 0.15, 0.6],
-  ["NousResearch/Hermes-4-405B", 131072, true, true, false, 1, 3],
-  ["google/gemma-3-27b-it", 110000, true, false, true, 0.1, 0.3],
 ];
 
 function label(id: string): string {

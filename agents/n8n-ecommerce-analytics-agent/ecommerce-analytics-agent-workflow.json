@@ -444,9 +444,9 @@
       "parameters": {
         "model": {
           "__rl": true,
-          "value": "deepseek-ai/DeepSeek-V4-Pro",
+          "value": "deepseek-ai/DeepSeek-V4-Pro-0813",
           "mode": "list",
-          "cachedResultName": "deepseek-ai/DeepSeek-V4-Pro"
+          "cachedResultName": "deepseek-ai/DeepSeek-V4-Pro-0813"
         },
         "options": {
           "temperature": 0.2

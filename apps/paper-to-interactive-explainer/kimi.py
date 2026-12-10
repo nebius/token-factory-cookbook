@@ -19,12 +19,11 @@ from PIL import Image
 NEBIUS_BASE_URL = "https://api.tokenfactory.nebius.com/v1/"
 
 PREFERRED_MODEL = os.getenv("KIMI_MODEL", "moonshotai/Kimi-K3.1-Pro")
-FALLBACK_MODELS = ["moonshotai/Kimi-K3", "moonshotai/Kimi-K2.6"]
+FALLBACK_MODELS = ["moonshotai/Kimi-K3"]
 
 MODEL_LABELS = {
     "moonshotai/Kimi-K3.1-Pro": "Kimi K3.1 Pro",
     "moonshotai/Kimi-K3": "Kimi K3",
-    "moonshotai/Kimi-K2.6": "Kimi K2.6",
 }
 
 

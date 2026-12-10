@@ -56,8 +56,7 @@ Summary section is required.
 
 Configured in `MODELS` in `agent_cost_comparison_1.py`:
 
-- `nvidia/Nemotron-3-Ultra-550b-a55b`
-- `nvidia/nemotron-3-super-120b-a12b`
+- `nvidia/Nemotron-3.5-Super-VL`
 - `nvidia/Nemotron-3_5-Lightning`
 
 ## Setup
@@ -127,7 +126,7 @@ Adjust `AGENT_TIMEOUT` if slow runs regularly cross the threshold.
 - On an unexpected crash, the script also tries to recover checkpointed
   messages. If recovery itself fails, the original exception is preserved in
   the metrics output.
-- The Nemotron-3-Ultra harness profile override is registered at runtime inside
+- The Nemotron harness profile override is registered at runtime inside
   `main()`, so importing the module does not mutate global Deep Agents state.
 
 ## Validation

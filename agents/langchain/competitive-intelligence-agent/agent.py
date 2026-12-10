@@ -198,7 +198,7 @@ When the brief is saved, reply with a short confirmation message and stop.
 """
 
 
-def build_agent(model_name: str = "MiniMaxAI/MiniMax-M3"):
+def build_agent(model_name: str = "MiniMaxAI/MiniMax-M3.1-Flash"):
     """Construct the competitive-intelligence deep agent.
 
     Args:

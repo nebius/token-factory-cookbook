@@ -21,13 +21,13 @@ PATH=".venv/bin:$PATH" .venv/bin/python speedrun.py
 ```
 
 The first run does 5 of the 300 samples and costs a few cents. The second does all 300. With no
-model named, it runs `nebius/nvidia/Nemotron-3-Ultra-550b-a55b`.
+model named, it runs `nebius/nvidia/Nemotron-3.5-Super-VL`.
 
-To compare providers, name both. This needs `OPENROUTER_API_KEY` as well:
+To compare against a model on another provider, name both. This needs `OPENROUTER_API_KEY` as well:
 
 ```bash
 PATH=".venv/bin:$PATH" .venv/bin/python speedrun.py \
-  nebius/nvidia/Nemotron-3-Ultra-550b-a55b \
+  nebius/nvidia/Nemotron-3.5-Super-VL \
   openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 ```
 

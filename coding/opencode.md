@@ -123,11 +123,11 @@ OpenCode model identifiers are `nebius/<vendor>/<model>` — the Token Factory m
 | Model | OpenCode identifier | Context | Input / output per 1M tokens |
 | --- | --- | ---: | ---: |
 | Kimi K3 | `nebius/moonshotai/Kimi-K3` | 1M | $3.00 / $15.00 |
-| GLM-5.2 | `nebius/zai-org/GLM-5.2` | 1M | $1.40 / $4.40 |
-| MiniMax-M3 | `nebius/MiniMaxAI/MiniMax-M3` | 1M | $0.30 / $1.20 |
+| GLM-5.4 | `nebius/zai-org/GLM-5.4` | 1M | $1.40 / $4.40 |
+| MiniMax-M3.1-Flash | `nebius/MiniMaxAI/MiniMax-M3.1-Flash` | 1M | $0.15 / $0.60 |
 | Llama 3.3 70B Instruct | `nebius/meta-llama/Llama-3.3-70B-Instruct` | 128K | $0.13 / $0.40 |
 
-Model IDs, context limits, and prices above were checked on August 28, 2026. They change, so confirm yours in the [Token Factory model catalog](https://tokenfactory.nebius.com/models/catalog) and on the [pricing page](https://tokenfactory.nebius.com/pricing).
+Model IDs, context limits, and prices above were checked on August 28, 2026, except the GLM-5.4 and MiniMax-M3.1-Flash rows, read from the models API on December 10, 2026 when they replaced the retired GLM-5.2 and MiniMax-M3. They change, so confirm yours in the [Token Factory model catalog](https://tokenfactory.nebius.com/models/catalog) and on the [pricing page](https://tokenfactory.nebius.com/pricing).
 
 Two things worth knowing before you spend anything:
 
@@ -179,7 +179,7 @@ Factory pricing.
 You can also run it non-interactively, which is how the cost below was measured:
 
 ```bash
-opencode run --model nebius/zai-org/GLM-5.2 --auto "$(cat prompt.md)"
+opencode run --model nebius/zai-org/GLM-5.4 --auto "$(cat prompt.md)"
 ```
 
 `--auto` approves file writes without prompting. Use it in a scratch directory, not in a repository you care about.
@@ -227,7 +227,7 @@ curl -s https://api.tokenfactory.nebius.com/v1/models \
 curl -s -m 60 https://api.tokenfactory.nebius.com/v1/chat/completions \
   -H "Authorization: Bearer $NEBIUS_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"zai-org/GLM-5.2","messages":[{"role":"user","content":"Reply with exactly: PONG"}],"max_tokens":30}'
+  -d '{"model":"zai-org/GLM-5.4","messages":[{"role":"user","content":"Reply with exactly: PONG"}],"max_tokens":30}'
 ```
 
 A healthy Token Factory model answers this in about a second. If that call also returns nothing before the timeout, the problem is upstream of OpenCode — switch models with `/models` and carry on in the same session. That is exactly why the measured run above used GLM-5.2: on the day it was written, one model on the account returned no first token for over 90 seconds while others answered immediately.

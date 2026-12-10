@@ -15,12 +15,12 @@
           "limit": { "context": 1048576, "output": 1048576 },
           "cost": { "input": 0.15, "output": 0.5 }
         },
-        "MiniMaxAI/MiniMax-M3": {
-          "name": "MiniMax-M3",
+        "MiniMaxAI/MiniMax-M3.1-Flash": {
+          "name": "MiniMax-M3.1-Flash",
           "tool_call": true,
           "reasoning": true,
           "limit": { "context": 1048576, "output": 1048576 },
-          "cost": { "input": 0.3, "output": 1.2 }
+          "cost": { "input": 0.15, "output": 0.6 }
         },
         "deepseek-ai/DeepSeek-V4-Flash-0731": {
           "name": "DeepSeek-V4-Flash-0731",
@@ -36,15 +36,8 @@
           "limit": { "context": 1048576, "output": 8000 },
           "cost": { "input": 3, "output": 15, "cache_read": 3 }
         },
-        "moonshotai/Kimi-K2.7-Code": {
-          "name": "Kimi-K2.7-Code",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": { "context": 262144, "output": 8000 },
-          "cost": { "input": 0.95, "output": 4 }
-        },
-        "zai-org/GLM-5.2": {
-          "name": "GLM-5.2",
+        "zai-org/GLM-5.4": {
+          "name": "GLM-5.4",
           "tool_call": true,
           "reasoning": true,
           "limit": { "context": 1048576, "output": 1048576 },

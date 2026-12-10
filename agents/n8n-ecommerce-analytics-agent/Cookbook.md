@@ -16,12 +16,12 @@
 
 ### 2. Setup Nebius LLM Node
 
-- Use `deepseek-ai/DeepSeek-V4-Pro` from Nebius Token Factory.
+- Use `deepseek-ai/DeepSeek-V4-Pro-0813` from Nebius Token Factory.
 - Add your Nebius API Key in credentials.
 - **Example Node Configuration:**
   ```json
   {
-    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
     "options": { "temperature": 0.2 }
   }
   ```
