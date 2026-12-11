@@ -48,7 +48,7 @@ def find_best_markdown(messages: list[Any]) -> str:
 
 
 def main() -> None:
-    model = ChatNebius(model="nvidia/Nemotron-3-Ultra-550b-a55b")
+    model = ChatNebius(model="nvidia/Nemotron-3.5-Super-VL")
     agent = create_deep_agent(model=model)
 
     result = agent.invoke({

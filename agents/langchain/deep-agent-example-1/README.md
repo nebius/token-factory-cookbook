@@ -16,7 +16,7 @@ Deep agents extend a regular tool-calling agent with:
 | `research_agent_1.py` | Bare deep agent — planning, virtual FS, and a default `general-purpose` sub-agent. No external tools. | none |
 | `tavily_agent.py` | Same deep-agent loop, but with real web search via Tavily. | `tavily_search`, `think_tool` |
 
-Both scripts use tool-calling capable Nebius models via `langchain-nebius` and are currently configured with `MiniMaxAI/MiniMax-M3`. Swap either model in the source.
+Both scripts use tool-calling capable Nebius models via `langchain-nebius` and are currently configured with `MiniMaxAI/MiniMax-M3.1-Flash`. Swap either model in the source.
 
 ## Setup
 

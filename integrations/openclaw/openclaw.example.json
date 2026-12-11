@@ -2,17 +2,17 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "nebius-token-factory/moonshotai/Kimi-K2.6"
+        "primary": "nebius-token-factory/moonshotai/Kimi-K3"
       },
       "models": {
-        "nebius-token-factory/moonshotai/Kimi-K2.6": {
-          "alias": "Kimi K2.6 on Token Factory"
+        "nebius-token-factory/moonshotai/Kimi-K3": {
+          "alias": "Kimi K3 on Token Factory"
         },
         "nebius-token-factory/deepseek-ai/DeepSeek-V4-Flash": {
           "alias": "DeepSeek V4 Flash on Token Factory"
         },
-        "nebius-token-factory/zai-org/GLM-5.1": {
-          "alias": "GLM 5.1 on Token Factory"
+        "nebius-token-factory/zai-org/GLM-5.3": {
+          "alias": "GLM 5.3 on Token Factory"
         }
       }
     }
@@ -26,8 +26,8 @@
         "api": "openai-completions",
         "models": [
           {
-            "id": "moonshotai/Kimi-K2.6",
-            "name": "Kimi K2.6",
+            "id": "moonshotai/Kimi-K3",
+            "name": "Kimi K3",
             "input": [
               "text"
             ]
@@ -40,8 +40,8 @@
             ]
           },
           {
-            "id": "zai-org/GLM-5.1",
-            "name": "GLM 5.1",
+            "id": "zai-org/GLM-5.3",
+            "name": "GLM 5.3",
             "input": [
               "text"
             ]

@@ -36,7 +36,7 @@ BENCHMARK_ROOT = Path(__file__).parent / "benchmarks"
 OUTPUT_DATA_DIR = Path("output")
 AGENT_TIMEOUT = 300  # seconds (5 minutes)
 
-HARNESS_PROFILE_MODEL = "nebius:nvidia/Nemotron-3-Ultra-550b-a55b"
+HARNESS_PROFILE_MODEL = "nebius:nvidia/Nemotron-3.5-Super-VL"
 
 TASK = (
     "Analyze the workspace data and create the required output files."
@@ -49,13 +49,7 @@ TASK = (
 
 MODELS = [
     {
-        "model_id": "nvidia/Nemotron-3-Ultra-550b-a55b",
-        "input_price_per_1m": 1.00,
-        "output_price_per_1m": 3.00,
-        "max_tokens": 16384,
-    },
-    {
-        "model_id": "nvidia/nemotron-3-super-120b-a12b",
+        "model_id": "nvidia/Nemotron-3.5-Super-VL",
         "input_price_per_1m": 0.30,
         "output_price_per_1m": 0.90,
         "max_tokens": 16384,

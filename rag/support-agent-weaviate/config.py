@@ -16,7 +16,7 @@ class Config:
     CALENDLY_USERNAME = os.getenv("CALENDLY_USERNAME")
     
     # Models
-    LLM_MODEL = "zai-org/GLM-5.2"
+    LLM_MODEL = "zai-org/GLM-5.4"
     EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-8B"
     
     # External APIs

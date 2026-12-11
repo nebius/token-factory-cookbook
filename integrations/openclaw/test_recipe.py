@@ -7,9 +7,9 @@ from pathlib import Path
 RECIPE_DIR = Path(__file__).parent
 PROVIDER_ID = "nebius-token-factory"
 EXPECTED_MODEL_IDS = {
-    "moonshotai/Kimi-K2.6",
+    "moonshotai/Kimi-K3",
     "deepseek-ai/DeepSeek-V4-Flash",
-    "zai-org/GLM-5.1",
+    "zai-org/GLM-5.3",
 }
 
 
@@ -43,13 +43,14 @@ class OpenClawRecipeTest(unittest.TestCase):
             self.config["agents"]["defaults"]["model"]["primary"], agent_models
         )
 
-    def test_active_models_are_retained_until_public_lifecycle_changes(self) -> None:
-        for model_id in ("moonshotai/Kimi-K2.6", "zai-org/GLM-5.1"):
+    def test_deprecated_models_are_replaced_with_the_notice_replacements(self) -> None:
+        for model_id in ("moonshotai/Kimi-K3", "zai-org/GLM-5.3"):
             self.assertIn(model_id, self.config_text)
             self.assertIn(model_id, self.readme)
+        for retired_id in ("moonshotai/Kimi-K2.6", "zai-org/GLM-5.1"):
+            self.assertNotIn(retired_id, self.config_text)
 
-        self.assertIn("both had public `active` status", self.readme)
-        self.assertIn("does not infer a deprecation or replacement", self.readme)
+        self.assertIn("both with public `active` status", self.readme)
         self.assertIn("Last verified:** 2026-08-13", self.readme)
 
     def test_example_does_not_contain_a_literal_secret_or_legacy_host(self) -> None:

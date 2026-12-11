@@ -8,7 +8,7 @@ load_dotenv()
 ## https://docs.crewai.com/en/learn/llm-connections#using-the-llm-class
 llm=LLM(
         model="nebius/openai/gpt-oss-120b-Instruct-2507",
-        # model="nebius/deepseek-ai/DeepSeek-V4-Pro",
+        # model="nebius/deepseek-ai/DeepSeek-V4-Pro-0813",
         api_key=os.getenv("NEBIUS_API_KEY")
 )
 
