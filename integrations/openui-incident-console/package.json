@@ -1,0 +1,49 @@
+{
+  "name": "openui-incident-console",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "generate": "openui generate src/lib/library.ts --spec --out src/generated/spec.json",
+    "predev": "npm run generate",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "triage": "tsx --env-file=.env scripts/triage.mts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.2.5",
+    "@langchain/langgraph": "^1.4.9",
+    "@langchain/openai": "^1.5.6",
+    "@openuidev/intelligent-ui-library": "0.0.6",
+    "@openuidev/lang-core": "1.3.0",
+    "@openuidev/react-lang": "^1.3.0",
+    "@openuidev/react-ui": "^0.20.3",
+    "langchain": "^1.5.5",
+    "next": "^16.3.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@openuidev/cli": "0.6.4",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "description": "On-call incident console: a LangGraph agent on Nebius Token Factory answers with OpenUI components built from tool data.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "zod": "$zod"
+  }
+}
