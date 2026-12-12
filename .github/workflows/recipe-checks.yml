@@ -11,6 +11,7 @@ on:
       - 'apps/paper-to-interactive-explainer/**'
       - 'apps/napkin-to-3d-print/**'
       - 'apps/image-to-3d/**'
+      - 'apps/part-forge/**'
       - 'apps/footnote/**'
       - 'apps/pantry/**'
       - 'post-training/gemma-4-agentic-coding/**'
@@ -29,6 +30,7 @@ on:
       - 'apps/paper-to-interactive-explainer/**'
       - 'apps/napkin-to-3d-print/**'
       - 'apps/image-to-3d/**'
+      - 'apps/part-forge/**'
       - 'apps/footnote/**'
       - 'apps/pantry/**'
       - 'post-training/gemma-4-agentic-coding/**'
@@ -194,6 +196,19 @@ jobs:
     defaults:
       run:
         working-directory: apps/image-to-3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+
+  part-forge:
+    name: Part Forge server tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/part-forge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
