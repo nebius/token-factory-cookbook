@@ -13,6 +13,7 @@ on:
       - 'apps/image-to-3d/**'
       - 'apps/footnote/**'
       - 'apps/pantry/**'
+      - 'integrations/openui-incident-console/**'
       - 'post-training/gemma-4-agentic-coding/**'
       - 'models/kimi-k3.1-pro-vision-showcase/**'
       - 'coding/factory-droid/**'
@@ -31,6 +32,7 @@ on:
       - 'apps/image-to-3d/**'
       - 'apps/footnote/**'
       - 'apps/pantry/**'
+      - 'integrations/openui-incident-console/**'
       - 'post-training/gemma-4-agentic-coding/**'
       - 'models/kimi-k3.1-pro-vision-showcase/**'
       - 'coding/factory-droid/**'
@@ -89,6 +91,23 @@ jobs:
           cache-dependency-path: apps/splitter-lite/package-lock.json
       - run: npm ci
       - run: npm test && npm run typecheck && npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  openui-incident-console:
+    name: OpenUI incident console tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/openui-incident-console
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/openui-incident-console/package-lock.json
+      - run: npm ci
+      - run: npm test && npm run typecheck && npm run lint && npm run build
       - run: npm audit --omit=dev --audit-level=high
 
   opencrewbot:
