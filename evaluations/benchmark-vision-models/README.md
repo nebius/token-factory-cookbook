@@ -8,6 +8,10 @@ Setting this up with a coding agent? Point it at [AGENTS.md](AGENTS.md).
 
 Start with the recorded scores for 11 endpoints on 65 pages from LlamaIndex's ParseBench 2. Pick candidates based on what you extract. Then use the [custom evaluation](custom/README.md) to compare accuracy, latency and estimated cost per passing page on your own documents.
 
+![A local renderer sends a page image and prompt to a Token Factory vision model. The local scorer compares the saved JSON with the expected fields. The invoice ID and currency match, but the model returned the £30 subtotal instead of the £36 total.](images/architecture.png)
+
+The diagram shows a live PDF workflow using a simulated reply from the [invoice demo](custom/README.md#check-the-scoring-offline). The expected values stay on your machine.
+
 | If you want to… | Start here | What leaves your machine |
 | --- | --- | --- |
 | Explore the recorded results | `python3.12 bench.py replay` | Nothing |
@@ -34,6 +38,17 @@ The first command recomputes the overall and six capability scores from 715 reco
 Kimi led overall on this sample. For charts, Muse scored higher. Kimi scored 99, 100 and 100 on three charts and hit the token limit on the other two. If you only count the answers that finished, you miss the failure your application has to handle.
 
 A **model** generates text from the image. A **parser** turns that text into something your application can use, such as table cells or JSON fields. Here we hold the renderer, prompts and scoring code fixed across endpoints. Changing how you read a label can change the score even if the model returns exactly the same answer. Use [offline rescoring](custom/README.md#read-the-results) to measure that change separately.
+
+<details>
+<summary>Inside a vision model — how Gemma 3 reads a form</summary>
+
+Here’s how one model in the study processes a view of `forms-05`. Other models can encode the same page differently.
+
+![Gemma 3 encodes 4,096 image patches with SigLIP, pools and projects them into 256 visual tokens, and combines them with the prompt to generate a table row containing the registration number.](images/gemma-3.png)
+
+[Gemma 3 technical report](https://arxiv.org/pdf/2503.19786#page=8)
+
+</details>
 
 ## Requirements and setup
 
