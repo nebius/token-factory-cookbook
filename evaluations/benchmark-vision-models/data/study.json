@@ -1,0 +1,997 @@
+{
+  "revision": "66b3830444683607d68ac247b4b0295e101dcc4c",
+  "prompts": [
+    {
+      "SYSTEM_PROMPT": "You are a document parser. Your task is to convert document images to clean, well-structured markdown.\n\nGuidelines:\n- Preserve the document structure (headings, paragraphs, lists, tables)\n- Convert tables to HTML format (<table>, <tr>, <th>, <td>)\n- For existing tables in the document: use colspan and rowspan attributes to preserve merged cells and hierarchical headers\n- For charts/graphs being converted to tables: use flat combined column headers (e.g., \"Primary 2015\" not separate rows) so each data cell's row contains all its labels\n- Describe images/figures briefly in square brackets like [Figure: description]\n- Preserve any code blocks with appropriate syntax highlighting\n- Maintain reading order (left-to-right, top-to-bottom for Western documents)\n- Do not add commentary or explanations - only output the parsed content",
+      "USER_PROMPT": "Parse this document page and output its content as clean markdown. Use HTML tables for any tabular data. For charts/graphs, use flat combined column headers. Output ONLY the parsed content, no explanations.",
+      "source": "https://github.com/run-llama/ParseBench/blob/c343c2e2cddd4226c9093053a9070a44cdc213ca/src/parse_bench/inference/providers/parse/openai.py"
+    },
+    {
+      "SYSTEM_PROMPT": "You are a document parser. Your task is to convert document images to clean, well-structured markdown.\n\nGuidelines:\n- Preserve the document structure (headings, paragraphs, lists, tables)\n- Convert tables to HTML format (<table>, <tr>, <th>, <td>)\n- For existing tables in the document: use colspan and rowspan attributes to preserve merged cells and hierarchical headers\n- For charts/graphs being converted to tables: use flat combined column headers (e.g., \"Primary 2015\" not separate rows) so each data cell's row contains all its labels\n- Describe images/figures briefly in square brackets like [Figure: description]\n- Preserve any code blocks with appropriate syntax highlighting\n- Maintain reading order (left-to-right, top-to-bottom for Western documents)\n- Do not add commentary or explanations - only output the parsed content\n\nAdditionally, wrap each layout element in a <div> tag with:\n- data-bbox=\"[x1, y1, x2, y2]\" — bounding box in normalized 0-1000 coordinates where x is horizontal (left edge = 0, right edge = 1000) and y is vertical (top = 0, bottom = 1000). x1,y1 is the top-left corner and x2,y2 is the bottom-right corner.\n- data-label=\"<category>\" — one of: Caption, Footnote, Formula, List-item, Page-footer, Page-header, Picture, Section-header, Table, Text, Title\n\nPlace elements in reading order. Every piece of content must be inside exactly one <div> wrapper.",
+      "USER_PROMPT": "Parse this document page and output its content as clean markdown, with each layout element wrapped in a <div data-bbox=\"[x1,y1,x2,y2]\" data-label=\"Category\"> tag. Use HTML tables for any tabular data. For charts/graphs, use flat combined column headers. Output ONLY the parsed content with div wrappers, no explanations.",
+      "source": "https://github.com/run-llama/ParseBench/blob/c343c2e2cddd4226c9093053a9070a44cdc213ca/src/parse_bench/inference/providers/parse/_layout_utils.py"
+    }
+  ],
+  "pages": {
+    "text-01": {
+      "id": "text-01",
+      "subset": "text",
+      "source_id": "text_multicolumns__maori",
+      "metric": "text_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "c1ed0302b79acc59afebc1489c5eae90f535a30c0224c63ab3fdc40200385342",
+        "pdf": "24b7dcab75cd7a0d50ffacd6b8a8c8454cd812a13a658fca4da16f5c637ae800",
+        "test.json": "d65d7e76fbc6ae1878c8f32e824dad32967fbad750f09e8325672e86d0130170",
+        "md": "962b292c7458784f17e7e286e389099a5f528a90f15ed96bb2826e44575dc909"
+      }
+    },
+    "text-02": {
+      "id": "text-02",
+      "subset": "text",
+      "source_id": "text_simple__ascii",
+      "metric": "text_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "2b3cfd627b8ad0dffa93f63dfdf428363148864ad71977e040fdf1505da9ccf1",
+        "pdf": "70ae4a5ff11100640dd29c260acccfc0dc108c631448ddc1097ce11a659945e2",
+        "test.json": "c1c778a273ab16b07cab7a773a9e7a20e759298d2369f74bc01784ff3ffa2ed0",
+        "md": "8eee9b6a731b061b4f624100d6418f7953e7b515ebbdd606475ff04d50ce7e74"
+      }
+    },
+    "text-03": {
+      "id": "text-03",
+      "subset": "text",
+      "source_id": "text_simple__cardif",
+      "metric": "text_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "ba695e8850e02ba192839d1af4067d40a28ce2fc13f3864f1d0dea6c319515e0",
+        "pdf": "f66a55899dc38a2e7f602f98c920d8ad651056405ed0a4ec46a257a5513edf20",
+        "test.json": "b82a31c53c61c88cfcb3de0e60cd90f9d3666da7b54fbe16bfb83e67484ad7c4",
+        "md": "f0ed335d92087506953441d6e99fb8d62349f30d6dee065744ab219d2b1e0031"
+      }
+    },
+    "text-04": {
+      "id": "text-04",
+      "subset": "text",
+      "source_id": "text_ocr__santacruz",
+      "metric": "text_next",
+      "hashes": {
+        "image_px": [
+          1778,
+          2306
+        ],
+        "image": "93c830d087a8f7c48d2f705810b21ba3c69cb63c17170c7adfbdb61120dd9a82",
+        "pdf": "e5c4b8b5fe4cb8dc1eb5567acf8968c86978b36743269400e23a01d1e11de191",
+        "test.json": "31b9b72dc08424edf42ea7915d385d1e667b52c08942adec7b45916fa68093c6",
+        "md": "8a1b92accde3be65bcea0cde4fe5ec3732912af536f27a7d4338969565a8ca69"
+      }
+    },
+    "text-05": {
+      "id": "text-05",
+      "subset": "text",
+      "source_id": "text_misc__missing",
+      "metric": "text_next",
+      "hashes": {
+        "image_px": [
+          1737,
+          2360
+        ],
+        "image": "4029f1992d4313f8870b962ebd43da03de7a9a921921ed142f9cbcbeef0089d6",
+        "pdf": "f09098d852a12959ec15c3697d007860581bf06c7a8817a7d549035b5252ddcc",
+        "test.json": "e41d47c2830066a83620850a69754b09a67a09a74a304db20b3d64e13c99158c",
+        "md": "9136282958c54ede2bf867ad50db8932da310de910be55d471527ef86086f1af"
+      }
+    },
+    "headings-01": {
+      "id": "headings-01",
+      "subset": "headings",
+      "source_id": "case-0003-f16c1b289bbb",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "81c9dbcb48e071966d7287ae35ff103581cde1b13b8deb3d728f0e647bd07474",
+        "pdf": "111616b0ecd01f8fcd9e6e548d86c01310b25ea02428f12bd0c71f624c32708e",
+        "test.json": "b9b85b3485cbc0f3ac85575ce39147b28eee7e15d4e01699748ff9d4465970b4"
+      }
+    },
+    "headings-02": {
+      "id": "headings-02",
+      "subset": "headings",
+      "source_id": "case-0045-48b6d1f334c0",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1770,
+          2317
+        ],
+        "image": "75696bcf5a2b906500c17a81445fc4e252f75ad1c32156d4fc83308c51578e03",
+        "pdf": "3df19f9415aac3c50a0770487e0f5a943308a1bd20f7b3f7ac7461737576e5f4",
+        "test.json": "6866f130b69740c32f70c2791c2fd0efd315886f600a5e20e4336bdc731b4aa8"
+      }
+    },
+    "headings-03": {
+      "id": "headings-03",
+      "subset": "headings",
+      "source_id": "case-0091-37f1d3d0f795",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1637,
+          2504
+        ],
+        "image": "d06b9fbe75b06396e52bd0ca5dc2907f2d38204a7d39c8f3db013842801920e4",
+        "pdf": "d409e349309373a2f0d52bde80f7b677f5e544d929be34356a65b5cb85f7f8ef",
+        "test.json": "b2a9462a48acbd86fcd7fe8169f67c6f271545cb028d8f743a0df31e40d3c980"
+      }
+    },
+    "headings-04": {
+      "id": "headings-04",
+      "subset": "headings",
+      "source_id": "case-0065-a215a3c08cce",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1702,
+          2409
+        ],
+        "image": "5a71c34a1a4baf173db78faac9a0cdb6ba84f014e170eb50b8b71866387a8873",
+        "pdf": "9e0ada377c8a01e28a4ed2b6b39de464ad2fadfd3a98d076aba9b9fd0c081ca1",
+        "test.json": "ccae47fb889a38c55795af6fee2fe2acd1ed5345830240d6131d8b458f4d2040"
+      }
+    },
+    "headings-05": {
+      "id": "headings-05",
+      "subset": "headings",
+      "source_id": "case-0059-12577e164da6",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          2303,
+          1780
+        ],
+        "image": "4ff5e633e7e56dbe313801bd8581a9c4f043244cecee4d7c7e6b5332ee9c282c",
+        "pdf": "ee07258aa53006b4081aa1d6c0fb0996fa8df10e4e8f4e90433c26734427d8d9",
+        "test.json": "048fdd4c879b309f219345a9d51fcc25b078c819f74fe2a0757702afa71fa258"
+      }
+    },
+    "strikeout-01": {
+      "id": "strikeout-01",
+      "subset": "strikeout",
+      "source_id": "case-0239-49ad99eda2bb",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "9bf20a2c8991eeba351a00ba39c1f9157310a9e132daecd27e8356c9448d9aa5",
+        "pdf": "1eefdd9a3a4d5943a1dedacc6228167e819801a7b0f04cca12d0b3f031580b37",
+        "test.json": "44bc58439795612fcbb0906e63630a9fb694f9e30f35b2b29289f293b69733a9"
+      }
+    },
+    "strikeout-02": {
+      "id": "strikeout-02",
+      "subset": "strikeout",
+      "source_id": "case-0194-f2d981b8362e",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1702,
+          2409
+        ],
+        "image": "1d3d8bf9c9d54b3652b445a9f6634cac45205d98597d698f12426c8a3b8d8fd1",
+        "pdf": "b20cfe358e463c0b2b94a9368edf49ad2916b717ea7fd6b5a80fed99d0bfd851",
+        "test.json": "394509413c03f4ac67c731d23a1fcad6b1d725d029e825d51a6cdb5e02ea3b80"
+      }
+    },
+    "strikeout-03": {
+      "id": "strikeout-03",
+      "subset": "strikeout",
+      "source_id": "case-0170-e6aa894bf321",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          2700,
+          1519
+        ],
+        "image": "8862e11d90a5b977bef5ede99a709f26db4bae993f0fa0a6d8047a5673a17cf3",
+        "pdf": "2a254c430beac5c0e8f3d5ab04953631100a9a1e5a991f25eca4a9f25ac5654c",
+        "test.json": "ba4b39d016517bd1d57fde68b40c49ec0b2d6993dc74b1664ddfe7fd5267937e"
+      }
+    },
+    "strikeout-04": {
+      "id": "strikeout-04",
+      "subset": "strikeout",
+      "source_id": "case-0264-0079bb6488ba",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          2700,
+          1519
+        ],
+        "image": "747acbb0f0c155b77d0add425b995dcfd9777504f4be2a911267c2278611db20",
+        "pdf": "53582c38b7ffea8b454f832499437a00dd709b19133e14333a0966e27d4e1a63",
+        "test.json": "bf642e9e6af7ed4769859f87f4c810dca535a2af7516147a79b910f4652080c3"
+      }
+    },
+    "strikeout-05": {
+      "id": "strikeout-05",
+      "subset": "strikeout",
+      "source_id": "case-0193-2693a51b50c3",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "d03c34d78eab2eda76d874c044597792acdc6172e3194c836aa8c60ba1d49701",
+        "pdf": "5266739a510645427226434969e6a9ecccd31b65d68f4863d245c317aec8ccdd",
+        "test.json": "2ba748bf05ec88296d6cb414720590a4e88426d360e2d5101931e71e1f9ec2b9"
+      }
+    },
+    "underline-01": {
+      "id": "underline-01",
+      "subset": "underline",
+      "source_id": "case-0276-7443107f9dd7",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "d99b21939f3a9efef225b49ff02edeb2a0c784dbfa36f18f92729a09a8f7726c",
+        "pdf": "410718b0e356dd4d162ad33b765f2102d98220a521321d5f51efcbd1553a5f54",
+        "test.json": "f303e111139c408f3723d5c6a26123fa25a636bfa0949896d9a7f12f32af943e"
+      }
+    },
+    "underline-02": {
+      "id": "underline-02",
+      "subset": "underline",
+      "source_id": "case-0281-d13be798d524",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "97a20a96632bb1c14eddbb3ecfb17781973598f07ce8683bf00fa0c3c6f5f14c",
+        "pdf": "5c1b047ee9732be6ed051ccaef67d418067fb7988b0344dfb801b6ab2bb1fee0",
+        "test.json": "3b30eb4409e4965410f1a661c07c4f1b7f7b9b83cf105348390cbd30ccc6aa51"
+      }
+    },
+    "underline-03": {
+      "id": "underline-03",
+      "subset": "underline",
+      "source_id": "case-0207-6460664e1d79",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "0e674ad71d39292a0486d81ba6d7d6869c7eeedcf06aa0b9e6d608a513686a14",
+        "pdf": "f079c7c74b4308491fd7d70f9ce8e14d4a48f1c2be2319a80d2b835abac7c018",
+        "test.json": "3fa34de5e2f516343dd3699d47b9619ea24c16706e18da3225b05e45ed12692c"
+      }
+    },
+    "underline-04": {
+      "id": "underline-04",
+      "subset": "underline",
+      "source_id": "case-0051-9a583144b315",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "1d4e412d163ee8d3552f32420a0f25ae5367c64d9088f3e5a0902af7ea846a90",
+        "pdf": "e4670620dd960d463607f12ae9fde951c9b61cc062cc274839115b59e5482034",
+        "test.json": "43008469a9e7d39f1dea63a3de0e8e92607c00a983e42c9011e70c8942c1b4a5"
+      }
+    },
+    "underline-05": {
+      "id": "underline-05",
+      "subset": "underline",
+      "source_id": "case-0255-3f035b659c42",
+      "metric": "formatting_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "7935e9eb0d79e205fc074c81c219f3c33abd909ddc1ef49be7c2ada4eaecd35d",
+        "pdf": "af0ce5a6b06cf2460dd54eda0889a27ecad35514c04d4c9b9c01e32602050cd8",
+        "test.json": "9827bd410985b75879af648d389b896f1edb82dc166bac432b66bc31bca2b2a4"
+      }
+    },
+    "tables-01": {
+      "id": "tables-01",
+      "subset": "tables",
+      "source_id": "WU.2015.page_161.pdf_68095_page1",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1774,
+          2311
+        ],
+        "image": "54472411a425d646b97bfb0ec9e9baafef8910e6d3db86b1d848808c7ad2b98e",
+        "pdf": "a74bee35f435291a2cdeb12226b90a5359a117bf7ed09cc061784eee2598716b",
+        "test.json": "d0842d6f22eaaaf5be9ee615e25329a80f1ed985ccdce2a364cbafe5d26c0d1f"
+      }
+    },
+    "tables-02": {
+      "id": "tables-02",
+      "subset": "tables",
+      "source_id": "FBLB-134215544_page14",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "891e3fe37afdaa3258b30e473c6c586483d4128d757370851cbdf7dd64369849",
+        "pdf": "6f4b92df044e8191431bee742a6d74c4a5ac3cfddc7b3bbe2026775bd982ee17",
+        "test.json": "4bc24a87b61eff476b29ebdbf482b01430b10e11dfdece2240a7a75695664c2f"
+      }
+    },
+    "tables-03": {
+      "id": "tables-03",
+      "subset": "tables",
+      "source_id": "FBLB-134215544_page43",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "4a6938598322cec278c060af1b6a01b473536194546416b1d79cc6eb97cd5516",
+        "pdf": "3a18edc335332ecff6c3728ff14a23461b9bd9a4d941e982c52965278cf59b7d",
+        "test.json": "969928e8d6573c128638d54d063fbf3875e1b8bdd6b6f1817e4401c55a5e3170"
+      }
+    },
+    "tables-04": {
+      "id": "tables-04",
+      "subset": "tables",
+      "source_id": "1657221585_page62",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "0765c2e76dbc61625347d27c78350922cbf2e1c3471734b44e1ca42bde99b799",
+        "pdf": "47cb48ab4ed0eb66800a11a2ca85531aebba43440c277e6f6e93a11fc4617bd8",
+        "test.json": "5459a0ffb6ade07b5396388a105477f718c56f3eeddcad15a67a89882a73bf8a"
+      }
+    },
+    "tables-05": {
+      "id": "tables-05",
+      "subset": "tables",
+      "source_id": "1657221585_page26",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "6744ff2e173a2279978c7517c8c661c9af3245eda85868fd374627314a78e10f",
+        "pdf": "4ff749bbbba38df49a56467bcfb9eede05d6c887d26fad76fbb867e860b3240f",
+        "test.json": "4c385fdaada82d61cf4901cc7eb39bcac281fcda2840c96f3c27925f962cf901"
+      }
+    },
+    "complex-table-headers-01": {
+      "id": "complex-table-headers-01",
+      "subset": "complex_table_headers",
+      "source_id": "complex_header_103",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1941,
+          1083
+        ],
+        "image": "a16912b5d8cb3a70b6af4decd96ede3d7e2da674788b6fff8fa32f9ea36e92fe",
+        "pdf": "9210cc2b6dc3315238fb92d1c2fbb1ac9e238a5d6af5c6e930f788ed319680be",
+        "test.json": "d31a133080d385f059d3369fe593cbe9684ec8d34ca50b65c389d99661a37c88"
+      }
+    },
+    "complex-table-headers-02": {
+      "id": "complex-table-headers-02",
+      "subset": "complex_table_headers",
+      "source_id": "complex_header_166",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1458,
+          489
+        ],
+        "image": "dbe597aba909ce92de0449d548f01670ba74d734a4ccb28286a6ef2ccba38029",
+        "pdf": "e83606464e5a0b1c78f151dfb3d2b271d597306ad22bd1b32237b38f05791bd0",
+        "test.json": "67d848bf5a22380e7f5aadc704fe368158895cd763b008d8cc4992c661fb607d"
+      }
+    },
+    "complex-table-headers-03": {
+      "id": "complex-table-headers-03",
+      "subset": "complex_table_headers",
+      "source_id": "complex_header_170",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1458,
+          1473
+        ],
+        "image": "cbb7a20880b6282a20c10d1974cd91cfe32182acd512d8c839e4d8003fb9334a",
+        "pdf": "a24e00e51b97ede9784af64a5cf61c8c116591837fad640ccff2097be3d31974",
+        "test.json": "8a5541a6539de91f477038e2e557fdfd92c4b16f8abb4532a8e03cf18e5558ca"
+      }
+    },
+    "complex-table-headers-04": {
+      "id": "complex-table-headers-04",
+      "subset": "complex_table_headers",
+      "source_id": "complex_header_185",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1551,
+          1086
+        ],
+        "image": "cd8e3f50d7b5c292298847db08790e821b9ee71911f91b47b19012da0131d30b",
+        "pdf": "2a09728ec1af4f6ff7fb8e08165d7622a5a5c836e7b066876cc4152975e53e60",
+        "test.json": "984df9535636957edc1d5e1b110e21bbcb3df2f510abb90807f6c086456a6058"
+      }
+    },
+    "complex-table-headers-05": {
+      "id": "complex-table-headers-05",
+      "subset": "complex_table_headers",
+      "source_id": "complex_header_122",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1458,
+          525
+        ],
+        "image": "646f62eab3733141ab34229459d41fe1e8e85c9b1378cc2d64ebb9c04cbf334e",
+        "pdf": "37db50c35048342a2599397542842988d0ff8c67dad48ccbf4b65b3c64f31817",
+        "test.json": "c173ad043477cd0ba1cb96ca897b88c08e81c3de66629cbbaef00b07ad8008b5"
+      }
+    },
+    "financial-tables-01": {
+      "id": "financial-tables-01",
+      "subset": "financial_tables",
+      "source_id": "10katt3-2026-08-13_page1",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1774,
+          2311
+        ],
+        "image": "e447b071036109ca00edf81dd38be54cd82368e36b47394f8951a652968eb6b7",
+        "pdf": "12b98cc97550fa0661dd692229304334d9af0cc32041e41390339e5c5436e188",
+        "test.json": "197f4e4e0e307ea03ac9ddf9558257eb97f26f1f173310dc550c902fd92a113e"
+      }
+    },
+    "financial-tables-02": {
+      "id": "financial-tables-02",
+      "subset": "financial_tables",
+      "source_id": "zoo-2026-08-12_page1",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "642fafdee46f6f26ce9b217afffd33ba685b167753f2e49bd3a719f57aba921f",
+        "pdf": "f71f436aa99c8e2ec034e279e6ed51fd467c263adaded232eb244c5719a8b392",
+        "test.json": "e5522109fd4b24ac42e43faa9ebda889920a9e3c30ae4b642fd60fecf1392df8"
+      }
+    },
+    "financial-tables-03": {
+      "id": "financial-tables-03",
+      "subset": "financial_tables",
+      "source_id": "akzo-2026-08-13_page1",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          2408,
+          1703
+        ],
+        "image": "5400b52c8bcffd5bff41719250bd936595e3ec905a323d725efa931c1795e4de",
+        "pdf": "7cd3a7b0f2061ceebb1405a03b818c6995b55cd392e4c85c6b796cfd460c348a",
+        "test.json": "022994fd7041b1c0adf711105c4916d9076f82db09d502ee64ea15357541cbfb"
+      }
+    },
+    "financial-tables-04": {
+      "id": "financial-tables-04",
+      "subset": "financial_tables",
+      "source_id": "Stellantis-NV-20241231-Annual-Report-2026-08-21_page150",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "2f73ef6badd81dd37560689ce645ea948e8fce5acc0fe4b2f5782343b981e293",
+        "pdf": "4e439f6ea580da7831b02783070626981dd22f6b9316e3ee335daae22f67bd9f",
+        "test.json": "3442089d2c7432234e844264450d2597a8e246575963fd4d67fd04ed53c06ed0"
+      }
+    },
+    "financial-tables-05": {
+      "id": "financial-tables-05",
+      "subset": "financial_tables",
+      "source_id": "fidelity2-2026-08-14_page2",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "a7ea7b76d32e8211cf112a438f3edfbde18c37f0746acd83466e82a7a30bfd40",
+        "pdf": "8dd19fa6daf17f9706e8bade17a2359548f763b280436269857ba2aa044dd053",
+        "test.json": "023027fa0148bb1b2057aaff9f5ee56820aef68305c11f9c76c0bd3910eaf3df"
+      }
+    },
+    "insurance-filing-tables-01": {
+      "id": "insurance-filing-tables-01",
+      "subset": "insurance_filing_tables",
+      "source_id": "c599a4fd2fa29382_p116",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          2303,
+          1780
+        ],
+        "image": "a01cec6ae5f5d8d0d6194bc938502fe45845744940557fa2f47ed827a609e0e4",
+        "pdf": "9bf886697026297fc934cc2dd61adefbddd35f8c4eef412e68fd0bc6eca38738",
+        "test.json": "ef1ac8aaa6b80e9ba01e463ff6f3fe2065d25d58bfb99e6121bf1572b5a28a57"
+      }
+    },
+    "insurance-filing-tables-02": {
+      "id": "insurance-filing-tables-02",
+      "subset": "insurance_filing_tables",
+      "source_id": "15e4eead570e748b_p5",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "4e6388753c54597bac95cf33d2fb1335101282bdebec8ea4e8092b473ba9bede",
+        "pdf": "ae36cf9357adc50df8ee32ae37311214d63b1bba1cef0f82ebc666c6fd36e823",
+        "test.json": "d152057034d901eb4386526435373a181199503cd08ff47e8ae8de398fa50ba7"
+      }
+    },
+    "insurance-filing-tables-03": {
+      "id": "insurance-filing-tables-03",
+      "subset": "insurance_filing_tables",
+      "source_id": "ed8313efd6128785_p20",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          2304,
+          1780
+        ],
+        "image": "6f51fbe824edeae52afe4462e8d3f8b6504c69e423681ce387a11c1a6130c860",
+        "pdf": "0b6e92310c953253ec7a3464f2ff42a3ec1b2d498f63d5d47d341dd43b1855cc",
+        "test.json": "1251b26588b70370392e1ecc2cffa6a2da3a268d0cf05fd75518fc30139892eb"
+      }
+    },
+    "insurance-filing-tables-04": {
+      "id": "insurance-filing-tables-04",
+      "subset": "insurance_filing_tables",
+      "source_id": "96f7d62b3499d281_p24",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "23a72221c93a78ef96aa981f42485bf926de391694f03075483bd2f6eb971bfe",
+        "pdf": "43e2f59d36164c94e33263a4ff69289c8f6b5fbca3a8231005be457e52cbbe6c",
+        "test.json": "6640fcfdb9f4f42dc8d0d89109f6b5ed0439eb0805aba68742bedc2549705514"
+      }
+    },
+    "insurance-filing-tables-05": {
+      "id": "insurance-filing-tables-05",
+      "subset": "insurance_filing_tables",
+      "source_id": "b7707494aa49636c_p6",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "9a75024a89248efa318eb64327985a3e67d2418b8cc98a8f375e8e31d246cfd7",
+        "pdf": "ecf18dc898117bf7876624d9f6d9af29b6a3f97586b25a42f3fb16a86f4fe2f4",
+        "test.json": "4e024398da953cace34aeaed0d9f40283ae8e70f4849bec32ae0849f98963a5e"
+      }
+    },
+    "dense-tables-01": {
+      "id": "dense-tables-01",
+      "subset": "dense_tables",
+      "source_id": "dense_table_186",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "057c087351e6bb92ce96feb8532d23af0bd930dada71ad57893cfb4161b838a5",
+        "pdf": "1d2ddd9d5429cae781fb9cb115f17a14e4f3606f61c3bac1d23341d52bf9b98c",
+        "test.json": "ef869a24e135b474a2764a7e36fbc918cfc963562cbf4eab4d5f6b3e67829a55"
+      }
+    },
+    "dense-tables-02": {
+      "id": "dense-tables-02",
+      "subset": "dense_tables",
+      "source_id": "dense_table_229",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          2408,
+          1703
+        ],
+        "image": "be989893d5c9b79e806933379a53c840bba2d36ff6a1edab8c2f84660225806c",
+        "pdf": "5158336d74dcbc3134bc1a4d2a8e2bcb60e851e626081835182798e5ffd280d5",
+        "test.json": "b559c55377793540888ea1e17f395c2db2852643cfc6372140290afbc5e31ef8"
+      }
+    },
+    "dense-tables-03": {
+      "id": "dense-tables-03",
+      "subset": "dense_tables",
+      "source_id": "dense_table_054",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1704,
+          2407
+        ],
+        "image": "7e3c3431bf1b9f957fa14e0c385ca5e2f1172384759df5e17fdc053bed4b37d8",
+        "pdf": "c25cf559dcccf96e459bdd62967e5176c21c498818702a82adc4a4ab75c2e446",
+        "test.json": "653e12cfc97e04556e97f5f23baa27ad639b5f5fa25c6b60670b23a04d36ee30"
+      }
+    },
+    "dense-tables-04": {
+      "id": "dense-tables-04",
+      "subset": "dense_tables",
+      "source_id": "dense_table_034",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          1704,
+          2407
+        ],
+        "image": "84147006be54609091a762e1f53e7df3ef5f21e97c5b6c06a545792f7efea857",
+        "pdf": "683b5e3712a4540a3731ec0d569ab2ee246c7895515fc922ad5209a8552ecc47",
+        "test.json": "eb278a9a9965233010f1fc454fa5aa3673201e913646d722a8b3346cae8eeee2"
+      }
+    },
+    "dense-tables-05": {
+      "id": "dense-tables-05",
+      "subset": "dense_tables",
+      "source_id": "dense_table_449",
+      "metric": "table_next",
+      "hashes": {
+        "image_px": [
+          2311,
+          1774
+        ],
+        "image": "17c1b548e243d6c6b1f66a55ce97f014c1fc6a08191f3af04e13886627a5bf14",
+        "pdf": "15d41f0b1e21a6d148a417bb616f6b9aad7a33221e221243b284f28a83df9443",
+        "test.json": "b2c99caabcd0ea721aed0c1839e8b4d05d3b7b6c7fe2ae309452dae4e50c0cf9"
+      }
+    },
+    "charts-01": {
+      "id": "charts-01",
+      "subset": "charts",
+      "source_id": "2025-EIS_p47",
+      "metric": "chart_next",
+      "hashes": {
+        "image_px": [
+          1699,
+          2413
+        ],
+        "image": "df1ac48a277240add5b356460808514c1f93acf61be5af4260f7005c32bb826d",
+        "pdf": "e8a8d32f676f48bdc41105ff83d145bbdf727393fc46d28cb7718a3b58f15eb4",
+        "test.json": "526cc5fe1b4bacdb531d38ada03009f86580bdb6372ce7d9f12a4ddbfbe35611"
+      }
+    },
+    "charts-02": {
+      "id": "charts-02",
+      "subset": "charts",
+      "source_id": "investing-in-education-2025-NC0125093ENN-1_p14",
+      "metric": "chart_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "0c1cb532ebef3f991397df43027e369b87d5eb31d5751a97c578dc7339912e41",
+        "pdf": "d32b06546babd4306cd579cfff19575db3328732304148e9be5da348aef95c32",
+        "test.json": "55e990039b83eafa7e17086b1860497b75b95a01dfc7025ac39b579ad3de94a5"
+      }
+    },
+    "charts-03": {
+      "id": "charts-03",
+      "subset": "charts",
+      "source_id": "ac8b3538-en_p182",
+      "metric": "chart_next",
+      "hashes": {
+        "image_px": [
+          1754,
+          2338
+        ],
+        "image": "125da5b8c0a40e9bb63df76c7f9b85f4fc27d20eeb5d455b13fe52b8a270e6f9",
+        "pdf": "1e45b5515f41f50179b8844c70b3ea037cddb5cae64a96b78897233b0045ff20",
+        "test.json": "6a2686d8b7ed6faaa204451b4e60009c5dc7cacdd9d8a8da0c32ba367a63292d"
+      }
+    },
+    "charts-04": {
+      "id": "charts-04",
+      "subset": "charts",
+      "source_id": "ADL_Future_of_automotive_mobility_2024_1_p17",
+      "metric": "chart_next",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "85662327736d29bf55cc77c2fc9f156ab6b1bc7ecf3018641b650e6808ca2056",
+        "pdf": "55c69cf8a6dfb87ed2f6ed9ac67f13de11f1ef98fbf718a28d6d40eac65785c1",
+        "test.json": "4cc9132a88b2b4c5af993c2cf88305f3f50fbd293e2730358f974ac32b5199fb"
+      }
+    },
+    "charts-05": {
+      "id": "charts-05",
+      "subset": "charts",
+      "source_id": "r_qt1212e_p9",
+      "metric": "chart_next",
+      "hashes": {
+        "image_px": [
+          1702,
+          2409
+        ],
+        "image": "32037a8736f055e967d5c43a14f4b587938c85cff3b3b0709b45ca0037cef582",
+        "pdf": "101b6393895c8f48af20ba84e4c1238bd87ed02f814f54fd6b52ce9f41879040",
+        "test.json": "fc2299324e368c4e53cc7b434b08d11b0e346c04702347e5775871a77b91de86"
+      }
+    },
+    "layout-01": {
+      "id": "layout-01",
+      "subset": "layout",
+      "source_id": "annotated__lm555_p1",
+      "metric": "layout_grounding_pass_rate",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "e0588a67482030c6400da8ec32f6d5f6e2b7325d8b600a3f094b03da56264830",
+        "pdf": "bebe55b202bb1703d1b0dd9c5bc100861e0d0f0e7ca04fb7c6577f5326909404",
+        "test.json": "44153cf26d6fb0c3193b3ca15a5011ae37b665547b18b6a1d923812bc253a603"
+      }
+    },
+    "layout-02": {
+      "id": "layout-02",
+      "subset": "layout",
+      "source_id": "annotated__pdf_0a9304022e2d_p9",
+      "metric": "layout_grounding_pass_rate",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "9949593f2f3ddb637da1b1e7d659ad61bb51110e7322e7b3962f8f285c7740b0",
+        "pdf": "bef47b5d7423ae2e0482fd75ff6bc69d1aa75c8b9313b47806596ba54f521fdd",
+        "test.json": "0738a139f320bcc959fa665678562896b2d924769ceef87f0e9425ed66a93bd8"
+      }
+    },
+    "layout-03": {
+      "id": "layout-03",
+      "subset": "layout",
+      "source_id": "annotated__OUEREIT_AR2023_p6",
+      "metric": "layout_grounding_pass_rate",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "59747ca2f4cad553bb17115526c40ed14e6408647435cab40b77cd883cd35906",
+        "pdf": "aaae6b99ebcf3790d5545ff9b806b7f701c4b734493fea228791ffc907f8bab5",
+        "test.json": "2a02ff2e896174c0028a080a2bd446d0c24b56106cde1761f1bb297419687bb5"
+      }
+    },
+    "layout-04": {
+      "id": "layout-04",
+      "subset": "layout",
+      "source_id": "annotated__HSBC_Holdings_PLC_p6",
+      "metric": "layout_grounding_pass_rate",
+      "hashes": {
+        "image_px": [
+          1705,
+          2404
+        ],
+        "image": "a030dee4af0db287917ccb7fbba10b0a566a04880bcd860190179ea648536096",
+        "pdf": "4ea27a617df5aa264e09e646a81211bad6dacd55ec11d46b3a0927f1b939bcff",
+        "test.json": "9bf66fb642557eeca38c1a235df24a87d0b8f2125623e1602ca8b4ab8c3b6189"
+      }
+    },
+    "layout-05": {
+      "id": "layout-05",
+      "subset": "layout",
+      "source_id": "markdown_block_layout__layout_0074_15-8221-8998-cert-ann-reg-llp-pllc-1_p3",
+      "metric": "layout_grounding_pass_rate",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "6d0de940b193706874777347063a5c52877107e23bf7969e3dad96c520a8bc54",
+        "pdf": "bb11e1a937eb3fdfe8dcdf191334efb43679328896982f81464e8427a9333054",
+        "test.json": "d48df8b7f28d0cdcf86c04f8e9c92487beb3849014d90c690583ed5cba66828a"
+      }
+    },
+    "forms-01": {
+      "id": "forms-01",
+      "subset": "forms",
+      "source_id": "filled__uk--26_SA800--p2__typed",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "fe2e79b74b42ab072586fcfc7e61280f3e4fe139d6868a57ca3e8d603f1ecbb0",
+        "pdf": "2cb5d0389afa7da4bfb58cf9a05faf9f3417b7eab3c47c6758aa6b169ae8cacf",
+        "test.json": "ad0aefe27b76737c001b18a4017e0f65b780dd34d2ad875bc889a552fbfbb4a1"
+      }
+    },
+    "forms-02": {
+      "id": "forms-02",
+      "subset": "forms",
+      "source_id": "filled__canada--36_ISP-3010--p3__typed",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1578,
+          2599
+        ],
+        "image": "a4d86d9abdbf53eba4e06bf7972d8a6c8f465d86005feb5ab25edbb27661f3f5",
+        "pdf": "d74d738f923520c6775e6de8a2e91534523a45465f9b61774d1df03110f447d9",
+        "test.json": "4acad5a0349e1602a9850bde879de080a5cc37e890fa634c2a63708a4388ace5"
+      }
+    },
+    "forms-03": {
+      "id": "forms-03",
+      "subset": "forms",
+      "source_id": "filled__us--50_I-912--p1__typed",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "888dc275868300d0ab9f74ac7b5d08d1334385730af9802b7cebebb324e6cabb",
+        "pdf": "449d087942baada2be7734cabfdfe8a87384a492b1cc9c673d2c4f9a1623c9b3",
+        "test.json": "57653b4d70374b680e866e9637a5adc71449fd2c3d43afa132004218fab4b9f0"
+      }
+    },
+    "forms-04": {
+      "id": "forms-04",
+      "subset": "forms",
+      "source_id": "filled__canada--30_ISP-1002--p2__typed",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "0cb198a26c568c03e080e7d40f047c87e75dfff1c3430c100329c1073dc1ea46",
+        "pdf": "a7611aa6fdd8907f3af0c0bf490776727582c052b94afd279730e00f3a9255c1",
+        "test.json": "0fba13facb0cab859bb2a09a62cd4eafe85ce85ea751d9c69cc4ce03556c1fe3"
+      }
+    },
+    "forms-05": {
+      "id": "forms-05",
+      "subset": "forms",
+      "source_id": "filled__uk--06_IN01--p31__typed",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1703,
+          2408
+        ],
+        "image": "cb987409dc30316dc9eecdc74995744ced7eec2ea06314481981a1a04927162f",
+        "pdf": "7517939204031ba84b2e2c5ba627b67d204ba74c2d8acbf85f0ba275bda8123f",
+        "test.json": "479aea030f8e53b8c7a3b0330a46fcb500adbcfee0216c130a1542e3a6aec11d"
+      }
+    },
+    "fillable-forms-01": {
+      "id": "fillable-forms-01",
+      "subset": "fillable_forms",
+      "source_id": "04350-NON-MOVEMENT-AREA-DRIVER-TRAINING-APPLICATION-2022__p1",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2304
+        ],
+        "image": "9f7d99e32ed7f51a340aac5f83ec1f18cfd247fe729d28332c4d9a69c26f8280",
+        "pdf": "ed739ce3d568dd828a250b8fdaebd951511f02c699c9448bac05fae7cad4abce",
+        "test.json": "ff2814f1c8e764f997f27a9815ba4efd34acafaa89924573cec69139e5027b2a"
+      }
+    },
+    "fillable-forms-02": {
+      "id": "fillable-forms-02",
+      "subset": "fillable_forms",
+      "source_id": "Book104_2025__p61",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "7df77c84d57700cd5990ce3c74f1bdc838287ed4249542a5e55cd4e8787c433a",
+        "pdf": "d7ac8caca0716ec0a2afdcb4c6313829b557c7a72bd0367cd8bd284c613b5173",
+        "test.json": "3eb030a779e4f10b9e78204911749f4b2c416559b1081d91c96fe6247c2101b2"
+      }
+    },
+    "fillable-forms-03": {
+      "id": "fillable-forms-03",
+      "subset": "fillable_forms",
+      "source_id": "f1040--2018__p3",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "d5b58531a59695b9dd402b53b8686cb0d5fb3dbca9de51d25ba67716cb1b2f27",
+        "pdf": "2a2da545aa2f1321f274419607982356c5fe02d948ca87df9df70894b8914a8c",
+        "test.json": "c775494a384d4026babc3df2f05e393f388bf0dc778d005fe87da14e9b14de9a"
+      }
+    },
+    "fillable-forms-04": {
+      "id": "fillable-forms-04",
+      "subset": "fillable_forms",
+      "source_id": "22078_0__p2",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2303
+        ],
+        "image": "dd36a4c472da46a198da1c68a08aa79ba9bcf13562dffc48da0ab0bf9f81874d",
+        "pdf": "e50e601bf75fccf232ff8ea2f8bcbe38755725ac3c319372a3d17da2ff3e1ced",
+        "test.json": "f0fdcba3e8840672993d04e547317aba2e0b72d5f1826a503d93870143239319"
+      }
+    },
+    "fillable-forms-05": {
+      "id": "fillable-forms-05",
+      "subset": "fillable_forms",
+      "source_id": "fw2vi__p4",
+      "metric": "forms_v2",
+      "hashes": {
+        "image_px": [
+          1780,
+          2304
+        ],
+        "image": "6659890c140e8efaad4d887dbf647a422507e826f5289d8d8b14689ae733d865",
+        "pdf": "48b7f505fe4e296fae07f1081b2455fd98da1834b30fc0ac78051a0e6867cc02",
+        "test.json": "1369ed1f3d0145f541acec2eaab88a26469f170887c7f663b7f72a361d311894"
+      }
+    }
+  }
+}

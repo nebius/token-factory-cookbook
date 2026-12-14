@@ -1,0 +1,12 @@
+model,source,scored,pages,overall,text,formatting,tables,charts,layout,forms
+moonshotai/Kimi-K3.1-Pro,hosted,61,65,84.46135,95.908,90.63687,91.90875,59.8,88.66,79.8545
+meta-models/muse-spark-open,hosted,60,65,82.42208,98.308,86.3705,92.721,90.214,66.682,60.237
+thinkingmachines/Inkling-2-Small,hosted,61,65,81.91498,91.454,93.72662,92.26275,69.026,75.616,69.4045
+moonshotai/Kimi-K3,hosted,58,65,77.95996,97.038,92.2375,88.975,70.136,62.128,57.24525
+zai-org/GLM-5.3-Flash,hosted,55,65,72.81823,96.6,91.16688,82.033,78.562,32.294,56.2535
+nvidia/Nemotron-3.5-Super-VL,hosted,63,65,72.18104,89.56,82.63325,86.0075,33.9,62.036,78.9495
+Qwen/Qwen3.8-27B,hosted,63,65,67.40715,92.984,85.19863,83.056,60.878,19.25,63.07625
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,hosted,43,65,62.19496,95.2,85.233,66.5325,59.0,41.866,25.33825
+MiniMaxAI/MiniMax-M3,hosted,60,65,59.75792,77.744,86.77875,56.29825,64.634,11.724,61.3685
+deepseek-ai/DeepSeek-V4.1-Flash-1017,hosted,49,65,54.26387,95.846,90.514,64.597,44.126,0.512,29.98825
+google/gemma-3-27b-it,hosted,64,65,40.56492,77.6,77.9,21.8135,0.0,1.92,64.156
