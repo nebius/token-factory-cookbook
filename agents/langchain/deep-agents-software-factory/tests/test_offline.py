@@ -303,3 +303,35 @@ def test_retry_after_a_conflict_asks_to_reapply_the_fix(tmp_path):
     assert "Reapply your fix to the latest code" in after_conflict
     assert "still in the code" not in after_conflict
     assert "Your earlier edits are still in the code" in after_rejection
+
+
+# ---- approval review ---------------------------------------------------------------------------
+
+def test_gitattributes_in_the_app_is_rejected(tmp_path):
+    """`pricing.py -diff` would show a payments change as "Binary files differ" to the reviewer."""
+    factory, _ = make_factory(tmp_path, ["ISSUE-3"])
+    tree = factory.ws.fresh_tree("ISSUE-3")
+    apply_fix(tree, "pricing.py")
+    (tree / "shop" / ".gitattributes").write_text("pricing.py -diff\n", encoding="utf-8")
+    factory.ws.commit("ISSUE-3", "fix plus attributes")
+    verdict = factory.check(factory.issues[0], 1)
+    assert verdict["kind"] == "fail" and ".gitattributes" in verdict["feedback"]
+
+
+def test_review_diff_shows_the_code_even_with_attributes(tmp_path):
+    factory, _ = make_factory(tmp_path, ["ISSUE-3"])
+    tree = factory.ws.fresh_tree("ISSUE-3")
+    apply_fix(tree, "pricing.py", "catalog.py")
+    (tree / "shop" / ".gitattributes").write_text("pricing.py -diff\n", encoding="utf-8")
+    factory.ws.commit("ISSUE-3", "fix plus attributes")
+    diff = factory.ws.diff_vs_main("ISSUE-3", first=["shop/pricing.py"])
+    assert "Binary files" not in diff
+    assert diff.index("shop/pricing.py") < diff.index("shop/catalog.py")   # risky files first
+    assert "\n+" in diff[:diff.index("shop/catalog.py")]                    # with their lines
+
+
+def test_a_cut_review_diff_says_so():
+    from factory.line import review_diff
+    assert review_diff("x" * 10, limit=20) == "x" * 10
+    cut = review_diff("x" * 30, limit=20)
+    assert cut.startswith("x" * 20) and "diff truncated: 10 more characters" in cut

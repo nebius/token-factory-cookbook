@@ -84,8 +84,21 @@ class Workspace:
     def files_vs_main(self, issue_id: str) -> list[str]:
         return [f for f in git(self.tree(issue_id), "diff", "--name-only", "main...HEAD").stdout.splitlines() if f]
 
-    def diff_vs_main(self, issue_id: str) -> str:
-        return git(self.tree(issue_id), "diff", "main...HEAD").stdout
+    def diff_vs_main(self, issue_id: str, first: list[str] | None = None) -> str:
+        """The change as a person reviews it, with the files in `first` at the top.
+
+        A worker can write files in the app, .gitattributes included, and an attribute such as
+        `pricing.py -diff` would show the change as "Binary files differ". So the review diff
+        ignores attributes and diff drivers and always shows the text."""
+        tree = self.tree(issue_id)
+        args = ["-c", "core.attributesFile=/dev/null", "diff", "--text", "--no-ext-diff", "--no-textconv",
+                "main...HEAD"]
+        first = [f for f in (first or []) if f in self.files_vs_main(issue_id)]
+        if not first:
+            return git(tree, *args).stdout
+        top = git(tree, *args, "--", *first).stdout
+        rest = git(tree, *args, "--", ".", *[f":(exclude){f}" for f in first]).stdout
+        return top + rest
 
     def catch_up(self, issue_id: str) -> bool:
         """Bring the latest main into the ticket's branch. False on a merge conflict."""

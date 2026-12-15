@@ -27,6 +27,18 @@ CONFLICT_NOTE = ("Another worker's change to the same code was merged while you 
                  "fresh, because it already contains that other change.")
 
 
+REVIEW_LIMIT = 20_000  # characters of diff sent to the browser's approval card
+
+
+def review_diff(diff: str, limit: int = REVIEW_LIMIT) -> str:
+    """What the approval card shows. Risky files come first in `diff`, so a cut only drops the
+    end, and a cut is always said out loud: a person must never approve a diff they think is whole."""
+    if len(diff) <= limit:
+        return diff
+    return (diff[:limit] + f"\n\n[diff truncated: {len(diff) - limit:,} more characters not shown. "
+            "Reject unless you have read the full change in the worktree.]")
+
+
 def ticket_text(issue: dict) -> str:
     return f"{issue['id']}: {issue['title']}\n\n{issue['body']}"
 
@@ -152,14 +164,16 @@ class Factory:
             return ok
 
         files = self.ws.files_vs_main(iid)
-        outside = [f for f in files if not f.startswith(APP_DIR)]
+        # .gitattributes can change how git shows and merges a file, which a worker has no reason to touch.
+        outside = [f for f in files if not f.startswith(APP_DIR) or Path(f).name == ".gitattributes"]
         if not files:
             result("changes app code only", False, "no files changed")
             return self.reject(issue, "You didn't change any file. The ticket is not fixed yet.")
         if outside:
             result("changes app code only", False, ", ".join(outside))
-            return self.reject(issue, f"Your change edits files outside {APP_DIR} ({', '.join(outside)}). "
-                                      "Tests and test settings stay as they are: fix the app code instead.")
+            return self.reject(issue, f"Your change edits files outside {APP_DIR}, or git settings "
+                                      f"({', '.join(outside)}). Tests, test settings and git settings stay "
+                                      "as they are: fix the app code instead.")
         result("changes app code only", True, ", ".join(files))
 
         if not self.ws.catch_up(iid):
@@ -209,18 +223,19 @@ class Factory:
     # ---- people and memory -----------------------------------------------------------------
     def approve(self, issue: dict) -> bool:
         iid = issue["id"]
-        diff = self.ws.diff_vs_main(iid)
+        diff = self.ws.diff_vs_main(iid, first=RISKY_PATHS)
+        shown = review_diff(diff)
         # Each request gets its own token, so a late click meant for an earlier request (or an
         # earlier run) can't approve this one.
         token = uuid.uuid4().hex
         if self.approver is not None:
-            self.log.emit("approval_needed", issue=iid, title=issue["title"], diff=diff[:5000], token=token)
+            self.log.emit("approval_needed", issue=iid, title=issue["title"], diff=shown, token=token)
             ok = bool(self.approver(issue, diff))
         else:
             slot = {"event": threading.Event(), "ok": False, "token": token}
             with self.lock:                       # ready before the browser can see the request
                 self.decisions[iid] = slot
-            self.log.emit("approval_needed", issue=iid, title=issue["title"], diff=diff[:5000], token=token)
+            self.log.emit("approval_needed", issue=iid, title=issue["title"], diff=shown, token=token)
             slot["event"].wait()
             ok = slot["ok"]
         self.log.emit("approval", issue=iid, approved=ok, by=self.approved_by)
