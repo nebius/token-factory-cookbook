@@ -171,6 +171,7 @@ class Factory:
         if not files:
             result("changes app code only", False, "no files changed")
             return self.reject(issue, "You didn't change any file. The ticket is not fixed yet.")
+        outside += [f for f in self.ws.nested_repos_vs_main(iid) if f not in outside]
         if outside:
             result("changes app code only", False, ", ".join(outside))
             return self.reject(issue, f"Your change edits files outside {APP_DIR}, or git settings "

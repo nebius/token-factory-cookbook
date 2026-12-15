@@ -155,17 +155,17 @@ uv sync --frozen
 uv run pytest
 ```
 
-The 32 tests cover:
+The 34 tests cover:
 
 - the hidden checks: each fails on the original bookshop and passes on the known-good fix in `tests/solution/`
-- the gate: a good fix merges, a half fix goes back with symptoms and a lesson, editing tests, adding a root `conftest.py` or touching git's own files (`.gitignore`, `.gitattributes`, any case) is refused, the gate only tests committed files, an empty change is refused, a conflict goes back as a conflict
+- the gate: a good fix merges, a half fix goes back with symptoms and a lesson, editing tests, adding a root `conftest.py` or touching git's own files (`.gitignore`, `.gitattributes`, any case) is refused, a nested git repo is refused, the gate only tests committed files, an empty change is refused, a conflict goes back as a conflict
 - approvals: a payments change waits for a person, the browser can unblock it, a stale approval token is refused, the reviewer always sees the payments diff first and as text, and a cut diff says so
 - git plumbing: parallel worktrees, an inherited `GIT_DIR` is ignored, test runs leave nothing in the worktree
 - the browser page: it refuses other hosts and cross-site requests
 
 What was verified for this cookbook copy:
 
-- The 32 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
+- The 34 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
 - `app.py` serves the page and replays `sample_run/` with no key.
 - The recorded results come from the author's runs against Token Factory in December 2026. Live Token Factory calls were not re-run for this cookbook copy. Run `uv run main.py --issues 1` to confirm your key's model access and cost.
 

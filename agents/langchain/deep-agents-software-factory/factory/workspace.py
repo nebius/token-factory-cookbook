@@ -80,12 +80,18 @@ class Workspace:
         if files:
             git(path, "commit", "-q", "-m", message)
         # The gate tests the folder, but only commits merge. Drop anything git left out (untracked or
-        # ignored files), so what the gate tests is exactly what would land on main.
-        git(path, "clean", "-fdxq")
+        # ignored files, nested repos too: -ff), so what the gate tests is exactly what would land on main.
+        git(path, "clean", "-ffdxq")
         return files
 
     def files_vs_main(self, issue_id: str) -> list[str]:
         return [f for f in git(self.tree(issue_id), "diff", "--name-only", "main...HEAD").stdout.splitlines() if f]
+
+    def nested_repos_vs_main(self, issue_id: str) -> list[str]:
+        """Paths the change commits as another git repo (a gitlink, mode 160000) instead of as files."""
+        out = git(self.tree(issue_id), "diff", "--raw", "--no-abbrev", "main...HEAD").stdout
+        return [line.split("\t", 1)[1] for line in out.splitlines()
+                if line.startswith(":") and "\t" in line and line.split()[1] == "160000"]
 
     def diff_vs_main(self, issue_id: str, first: list[str] | None = None) -> str:
         """The change as a person reviews it, with the files in `first` at the top.

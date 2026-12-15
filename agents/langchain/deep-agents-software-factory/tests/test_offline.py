@@ -358,3 +358,33 @@ def test_the_gate_only_sees_committed_files(tmp_path):
     ws.commit("ISSUE-1", "fix")
     assert not (tree / "shop" / "__pycache__").exists()
     assert (tree / "shop" / "catalog.py").read_text(encoding="utf-8") == (SOLUTION / "catalog.py").read_text(encoding="utf-8")
+
+
+def test_a_nested_repo_in_the_app_is_rejected(tmp_path):
+    """A nested repo commits as a gitlink: its files would be tested but never merged."""
+    factory, _ = make_factory(tmp_path, ["ISSUE-1"])
+    tree = factory.ws.fresh_tree("ISSUE-1")
+    apply_fix(tree, "catalog.py")
+    sub = tree / "shop" / "extra"
+    sub.mkdir()
+    subprocess.run(["git", "init", "-q", str(sub)], check=True, env=git_env())
+    (sub / "helper.py").write_text("X = 1\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(sub), "-c", "user.name=a", "-c", "user.email=a@a", "add", "-A"], check=True, env=git_env())
+    subprocess.run(["git", "-C", str(sub), "-c", "user.name=a", "-c", "user.email=a@a", "commit", "-qm", "x"],
+                   check=True, env=git_env())
+    factory.ws.commit("ISSUE-1", "fix plus a nested repo")   # committed as a gitlink, so the gate refuses it
+    verdict = factory.check(factory.issues[0], 1)
+    assert verdict["kind"] == "fail" and "shop/extra" in verdict["feedback"]
+
+
+def test_an_ignored_nested_repo_is_cleaned_out(tmp_path):
+    """One git ignores never reaches the commit, so it must not reach the gate's tests either."""
+    ws = Workspace(tmp_path)
+    tree = ws.fresh_tree("ISSUE-1")
+    hidden = tree / "shop" / "__pycache__" / "extra"            # __pycache__/ is ignored
+    hidden.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(hidden)], check=True, env=git_env())
+    (hidden / "helper.py").write_text("X = 1\n", encoding="utf-8")
+    apply_fix(tree, "catalog.py")
+    ws.commit("ISSUE-1", "fix")
+    assert not hidden.exists()

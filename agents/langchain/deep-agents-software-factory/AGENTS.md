@@ -3,7 +3,7 @@
 For a coding agent asked to set this recipe up. `README.md` in this folder is
 the version for people.
 
-**Done means:** `uv run pytest` prints `32 passed`, and, if the user agrees to
+**Done means:** `uv run pytest` prints `34 passed`, and, if the user agrees to
 a paid run, `uv run main.py --issues 1 --auto-approve` ends with
 `1/1 tickets really fixed`.
 
@@ -39,7 +39,7 @@ a paid run, `uv run main.py --issues 1 --auto-approve` ends with
    uv run pytest -q
    ```
 
-   Expect `32 passed`. They take about 20 seconds, because every gate check
+   Expect `34 passed`. They take about 20 seconds, because every gate check
    copies the bookshop and runs pytest.
 
 4. Create `.env` unless it exists.
