@@ -43,6 +43,7 @@ Build agents with open models on Nebius Token Factory. Choose a starter example 
 | [Jev-Style Typed Decision Model](jev-style-decision-model-glm/) | Typed, probabilistic decisions (route, yes/no, score) read from GLM-5.3 Flash logprobs, with rotation debiasing and a confidence gate for human escalation | Nebius TF (GLM-5.3 Flash) + OpenAI SDK |
 | [KubeTrace AI: Kubernetes incident repair with Beam](kubetrace-ai/) | Investigate a checkout failure, patch code, run sandboxed tests and verify a deployed repair with hidden checks | Beam + Nebius TF + OpenAI SDK + Kubernetes |
 | [Self-healing Deep Agent](langchain/self-healing-deep-agent/) | A cost-report agent that repairs its own broken tools behind tests, replay and rollback, and knows when to retry, fix its arguments or stop instead, with a 9-situation benchmark against a plain Deep Agent | LangChain Deep Agents + Nebius TF (DeepSeek V4.1 Flash) |
+| [Deep Agents Software Factory](langchain/deep-agents-software-factory/) | Three Deep Agents fix a six-ticket backlog in parallel; a plain-code gate with hidden tests decides what merges and a person approves risky changes: 17/18 tickets fixed against 2/18 for a plain Deep Agent | LangChain Deep Agents + Nebius TF (DeepSeek V4.1 Flash) |
 | [Python AI Agent With Reflection Beam](beam-python-ai-agent/) | A data analyst agent: Beam answers business questions about a sales CSV by writing and running pandas code through tool calls, with per-run cost tracking and a reasoning-effort sweep | Nebius TF (Reflection Beam) + OpenAI SDK + pandas |
 
 ## Agents by framework
@@ -88,6 +89,7 @@ Browse the [LangChain examples](langchain/README.md).
 | [Competitive Intelligence Agent](langchain/competitive-intelligence-agent/) | Single-company input → 2-3 competitors picked automatically → pricing/news/sentiment sub-agents → synthesized markdown brief, streamed live in the terminal | LangChain deepagents · Nebius TF · Tavily |
 | [Deep PR Reviewer](langchain/pr-review-bot/) | Self-hosted GitHub webhook service that reviews pull requests with correctness and security sub-agents, validates every finding against the diff, and posts a walkthrough plus inline comments | LangChain deepagents · Nebius TF · FastAPI |
 | [Self-healing Deep Agent](langchain/self-healing-deep-agent/) | Repairs its own broken tools through a `tool-fixer` sub-agent, keeps a patch only if the tool's tests pass and the failed call replays, and retries, corrects or stops on failures that aren't code bugs | LangChain deepagents · langchain-nebius · Nebius TF |
+| [Deep Agents Software Factory](langchain/deep-agents-software-factory/) | Three Deep Agents fix a backlog in parallel in their own git worktrees; a plain-code gate with hidden tests decides what merges, a person approves payments changes, and every rejection becomes a lesson | LangChain deepagents · langchain-nebius · Nebius TF |
 
 **LangChain agents**
 
