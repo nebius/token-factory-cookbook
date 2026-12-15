@@ -335,3 +335,26 @@ def test_a_cut_review_diff_says_so():
     assert review_diff("x" * 10, limit=20) == "x" * 10
     cut = review_diff("x" * 30, limit=20)
     assert cut.startswith("x" * 20) and "diff truncated: 10 more characters" in cut
+
+
+def test_git_files_in_the_app_are_rejected_whatever_their_case(tmp_path):
+    for name in (".GitAttributes", ".gitignore", ".gitmodules"):
+        factory, _ = make_factory(tmp_path / name, ["ISSUE-1"])
+        tree = factory.ws.fresh_tree("ISSUE-1")
+        apply_fix(tree, "catalog.py")
+        (tree / "shop" / name).write_text("x\n", encoding="utf-8")
+        factory.ws.commit("ISSUE-1", "fix plus a git file")
+        verdict = factory.check(factory.issues[0], 1)
+        assert verdict["kind"] == "fail" and name in verdict["feedback"], name
+
+
+def test_the_gate_only_sees_committed_files(tmp_path):
+    """A file git leaves out of the commit would pass the gate's tests but never reach main."""
+    ws = Workspace(tmp_path)
+    tree = ws.fresh_tree("ISSUE-1")
+    apply_fix(tree, "catalog.py")
+    (tree / "shop" / "__pycache__").mkdir(exist_ok=True)
+    (tree / "shop" / "__pycache__" / "helper.py").write_text("X = 1\n", encoding="utf-8")  # ignored by git
+    ws.commit("ISSUE-1", "fix")
+    assert not (tree / "shop" / "__pycache__").exists()
+    assert (tree / "shop" / "catalog.py").read_text(encoding="utf-8") == (SOLUTION / "catalog.py").read_text(encoding="utf-8")

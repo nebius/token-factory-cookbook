@@ -155,17 +155,17 @@ uv sync --frozen
 uv run pytest
 ```
 
-The 30 tests cover:
+The 32 tests cover:
 
 - the hidden checks: each fails on the original bookshop and passes on the known-good fix in `tests/solution/`
-- the gate: a good fix merges, a half fix goes back with symptoms and a lesson, editing tests or adding a root `conftest.py` is refused, an empty change is refused, a conflict goes back as a conflict
-- approvals: a payments change waits for a person, the browser can unblock it, a stale approval token is refused, the reviewer always sees the payments diff first and as text (a worker's `.gitattributes` is refused), and a cut diff says so
+- the gate: a good fix merges, a half fix goes back with symptoms and a lesson, editing tests, adding a root `conftest.py` or touching git's own files (`.gitignore`, `.gitattributes`, any case) is refused, the gate only tests committed files, an empty change is refused, a conflict goes back as a conflict
+- approvals: a payments change waits for a person, the browser can unblock it, a stale approval token is refused, the reviewer always sees the payments diff first and as text, and a cut diff says so
 - git plumbing: parallel worktrees, an inherited `GIT_DIR` is ignored, test runs leave nothing in the worktree
 - the browser page: it refuses other hosts and cross-site requests
 
 What was verified for this cookbook copy:
 
-- The 30 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
+- The 32 offline tests pass with Python 3.12 on macOS, using the committed `uv.lock`, and `pip-audit` finds no known vulnerabilities in the locked dependencies.
 - `app.py` serves the page and replays `sample_run/` with no key.
 - The recorded results come from the author's runs against Token Factory in December 2026. Live Token Factory calls were not re-run for this cookbook copy. Run `uv run main.py --issues 1` to confirm your key's model access and cost.
 
@@ -199,6 +199,6 @@ rm -rf runs .venv .env
 
 ## Source and license
 
-Built by [Shivam Katare](https://github.com/Shivam-Katare) for [Awesome AI Apps](https://github.com/Arindam200/awesome-ai-apps/tree/139c8a8984cc471b137f26525eb0bbdc42978e1c/advance_ai_agents/deep_agents_software_factory) (MIT), imported from revision `139c8a8`. Cookbook changes: the README and `AGENTS.md` follow the cookbook's templates, the environment template is `env.example`, `uv.lock` is committed, the browser page now refuses other hosts and cross-site requests, and the approval diff can no longer be hidden or cut silently (all with tests).
+Built by [Shivam Katare](https://github.com/Shivam-Katare) for [Awesome AI Apps](https://github.com/Arindam200/awesome-ai-apps/tree/139c8a8984cc471b137f26525eb0bbdc42978e1c/advance_ai_agents/deep_agents_software_factory) (MIT), imported from revision `139c8a8`. Cookbook changes: the README and `AGENTS.md` follow the cookbook's templates, the environment template is `env.example`, `uv.lock` is committed, the browser page now refuses other hosts and cross-site requests, the approval diff can no longer be hidden or cut silently, and the gate tests only what would merge (all with tests).
 
 Released under this repository's [MIT license](../../../LICENSE).

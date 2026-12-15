@@ -27,6 +27,7 @@ CONFLICT_NOTE = ("Another worker's change to the same code was merged while you 
                  "fresh, because it already contains that other change.")
 
 
+GIT_FILES = {".gitattributes", ".gitignore", ".gitmodules", ".mailmap", ".git"}
 REVIEW_LIMIT = 20_000  # characters of diff sent to the browser's approval card
 
 
@@ -164,8 +165,9 @@ class Factory:
             return ok
 
         files = self.ws.files_vs_main(iid)
-        # .gitattributes can change how git shows and merges a file, which a worker has no reason to touch.
-        outside = [f for f in files if not f.startswith(APP_DIR) or Path(f).name == ".gitattributes"]
+        # Git's own files (.gitattributes, .gitignore, ...) change how git shows, merges or commits other
+        # files, and a worker has no reason to touch them. Case is ignored: macOS and Windows disks do.
+        outside = [f for f in files if not f.startswith(APP_DIR) or Path(f).name.casefold() in GIT_FILES]
         if not files:
             result("changes app code only", False, "no files changed")
             return self.reject(issue, "You didn't change any file. The ticket is not fixed yet.")

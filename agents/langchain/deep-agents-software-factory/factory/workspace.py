@@ -79,6 +79,9 @@ class Workspace:
         files = changed_files(path, "HEAD", cached=True)
         if files:
             git(path, "commit", "-q", "-m", message)
+        # The gate tests the folder, but only commits merge. Drop anything git left out (untracked or
+        # ignored files), so what the gate tests is exactly what would land on main.
+        git(path, "clean", "-fdxq")
         return files
 
     def files_vs_main(self, issue_id: str) -> list[str]:
