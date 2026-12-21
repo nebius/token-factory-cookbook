@@ -38,7 +38,7 @@ Do not paste the full `/chat/completions` path into the Base URL field; Cherry S
 1. Select the new **Nebius Token Factory** provider.
 2. Choose **Get model list** / **Pull models**.
 3. Cherry Studio calls `GET https://api.tokenfactory.nebius.com/v1/models` with the configured bearer key.
-4. Select a current coding model and apply the changes. This recipe was checked with `moonshotai/Kimi-K2.7-Code`.
+4. Select a current coding model and apply the changes. This recipe was checked with `moonshotai/Kimi-K2.7-Code`, which Token Factory has since retired; the sample config now uses its replacement, `moonshotai/Kimi-K3`.
 5. If you add the model manually instead, use the exact raw model ID and set its chat protocol/endpoint type to **OpenAI Chat Completions**. Do not prepend `openai/` or `nebius/`.
 6. Enable the provider, choose the model in a chat, and send a small prompt.
 

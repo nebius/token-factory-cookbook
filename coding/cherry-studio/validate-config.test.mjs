@@ -10,7 +10,7 @@ const config = JSON.parse(
 
 test("manifest represents Cherry Studio custom Chat Completions setup", () => {
   assert.deepEqual(validateConfig(config), []);
-  assert.equal(config.model.id, "moonshotai/Kimi-K2.7-Code");
+  assert.equal(config.model.id, "moonshotai/Kimi-K3");
   assert.equal(Object.hasOwn(config, "apiKey"), false);
   assert.equal(Object.hasOwn(config, "apiKeys"), false);
 });
@@ -31,7 +31,7 @@ test("validator rejects Responses, prefixed models, wrong routes, and secrets", 
   invalid.endpointConfigs["openai-responses"] = {
     baseUrl: "https://api.tokenfactory.nebius.com/v1",
   };
-  invalid.model.id = "openai/moonshotai/Kimi-K2.7-Code";
+  invalid.model.id = "openai/moonshotai/Kimi-K3";
   invalid.model.endpointTypes = ["openai-responses"];
   invalid.apiKey = "secret";
 

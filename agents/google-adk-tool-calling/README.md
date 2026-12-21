@@ -1,5 +1,7 @@
 # Google ADK tool-calling agent with Token Factory
 
+Setting this up with a coding agent? Point it at [AGENTS.md](AGENTS.md).
+
 This example connects [Google Agent Development Kit (ADK)](https://google.github.io/adk-docs/) to Nebius Token Factory through ADK's `LiteLlm` model wrapper. It demonstrates a small currency-conversion tool agent without adding a native ADK provider.
 
 ## Prerequisites
@@ -13,7 +15,7 @@ This example connects [Google Agent Development Kit (ADK)](https://google.github
 ```bash
 git clone https://github.com/nebius/token-factory-cookbook.git
 cd token-factory-cookbook/agents/google-adk-tool-calling
-cp env.sample .env
+[ -f .env ] || cp env.example .env
 ```
 
 Set both required values in `.env`:

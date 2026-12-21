@@ -1,0 +1,31 @@
+name: PDF vision benchmark
+
+on:
+  pull_request:
+    paths:
+      - 'evaluations/benchmark-vision-models/**'
+      - '.github/workflows/benchmark-vision-models.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'evaluations/benchmark-vision-models/**'
+      - '.github/workflows/benchmark-vision-models.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: evaluations/benchmark-vision-models
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -v
+      - run: uv run --locked python bench.py replay
+      - run: uv run --locked python custom/run.py --demo

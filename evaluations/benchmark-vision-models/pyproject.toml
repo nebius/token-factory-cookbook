@@ -1,0 +1,13 @@
+[project]
+name = "benchmark-vision-models"
+version = "0.1.0"
+description = "Evaluate vision models on ParseBench 2 and on labeled PDF pages"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "parse-bench==2.2.4",
+  "PyMuPDF==2.2",
+  "Pillow==13.0.0",
+]
+
+[tool.uv]
+package = false

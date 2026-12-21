@@ -41,7 +41,7 @@ flowchart LR
 | --- | --- |
 | Endpoint | `https://api.tokenfactory.nebius.com/v1/` (OpenAI-compatible) |
 | Preferred model | `moonshotai/Kimi-K3.1-Pro`, override with `KIMI_MODEL` |
-| Fallbacks | `moonshotai/Kimi-K3`, then `moonshotai/Kimi-K2.6`, if the key can't use the preferred model. The sidebar says when a fallback is active. |
+| Fallback | `moonshotai/Kimi-K3`, if the key can't use the preferred model. The sidebar says when a fallback is active. |
 | Reasoning effort | Sidebar choice for the plan and patches (`high` by default). Parallel section writers use `low`. |
 | Output limit | 32,000 tokens for the plan, 20,000 per section writer, 64,000 for patches |
 
