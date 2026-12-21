@@ -14,8 +14,8 @@ const price = (n: number | null) => (n === null ? "–" : `$${Number(n.toFixed(2
 /** Three starting points, picked from whatever the live catalog has. */
 const SUGGESTIONS: { tag: string; why: string; ids: string[] }[] = [
   { tag: "Fastest", why: "Quick replies for the lowest cost", ids: ["nvidia/Nemotron-3_5-Lightning", "deepseek-ai/DeepSeek-V4-Flash-0731"] },
-  { tag: "Best all-rounder", why: "Good tool use, 1M context, low price", ids: ["MiniMaxAI/MiniMax-M3", "zai-org/GLM-5.3-Flash"] },
-  { tag: "Strongest", why: "Hard research, planning and code", ids: ["Qwen/Qwen3.5-397B-A17B", "deepseek-ai/DeepSeek-V4-Pro", "zai-org/GLM-5.3"] },
+  { tag: "Best all-rounder", why: "Good tool use, 1M context, low price", ids: ["MiniMaxAI/MiniMax-M3.1-Flash", "zai-org/GLM-5.3-Flash"] },
+  { tag: "Strongest", why: "Hard research, planning and code", ids: ["deepseek-ai/DeepSeek-V4-Pro-0813", "zai-org/GLM-5.3"] },
 ];
 
 function ModelDialog({ value, onPick, onClose }: { value: string; onPick: (id: string) => void; onClose: () => void }) {

@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-DEFAULT_MODELS = ["nebius/nvidia/Nemotron-3-Ultra-550b-a55b"]
+DEFAULT_MODELS = ["nebius/nvidia/Nemotron-3.5-Super-VL"]
 METRICS = ["strict_prompt_accuracy", "strict_instruction_accuracy", "loose_prompt_accuracy", "loose_instruction_accuracy"]
 
 

@@ -69,13 +69,13 @@ You'll see every step rendered live in the terminal: plan updates, tool calls, s
 
 ```bash
 uv run cli.py "Linear" \
-  --model "MiniMaxAI/MiniMax-M3" \
+  --model "MiniMaxAI/MiniMax-M3.1-Flash" \
   --output ./linear-brief.md
 ```
 
 | Flag                 | Default                  | Notes                                         |
 | -------------------- | ------------------------ | --------------------------------------------- |
-| `--model`, `-m`      | `MiniMaxAI/MiniMax-M3`   | Any tool-calling capable Nebius TF model.     |
+| `--model`, `-m`      | `MiniMaxAI/MiniMax-M3.1-Flash`   | Any tool-calling capable Nebius TF model.     |
 | `--output`, `-o`     | `./brief-<company>.md`   | Where to save the final markdown brief.       |
 | `--recursion-limit`  | `150`                    | Bump if the agent runs out of LangGraph steps.|
 

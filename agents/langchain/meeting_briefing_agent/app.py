@@ -63,7 +63,7 @@ MODEL_CHOICES = [
     "Qwen/Qwen3-30B-A3B-Instruct-2507",
     "Qwen/Qwen3.8-27B",
     "deepseek-ai/DeepSeek-V4-Pro-0813",
-    "zai-org/GLM-5.2",
+    "zai-org/GLM-5.4",
 ]
 
 NODE_LABELS = {

@@ -193,7 +193,7 @@ def print_run_summary(
 
 
 def main() -> None:
-    model = ChatNebius(model="MiniMaxAI/MiniMax-M3")
+    model = ChatNebius(model="MiniMaxAI/MiniMax-M3.1-Flash")
     agent = create_deep_agent(model=model)
 
     timer = TimerCallbackHandler()

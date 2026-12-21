@@ -214,7 +214,7 @@ def main(
             "-m",
             help="Any tool-calling capable model served by Nebius Token Factory.",
         ),
-    ] = "MiniMaxAI/MiniMax-M3",
+    ] = "MiniMaxAI/MiniMax-M3.1-Flash",
     output: Annotated[
         Path,
         typer.Option(
