@@ -1,0 +1,11 @@
+openbench==0.5.3
+# openbench 0.5.3 does not pin these; newer releases break it (checked 2026-12-03)
+mcp<2
+httpx<0.29
+openai>=2,<3
+# needed by the IFBench scorer, not installed by openbench
+nltk
+langdetect
+emoji
+syllapy
+pytest>=8

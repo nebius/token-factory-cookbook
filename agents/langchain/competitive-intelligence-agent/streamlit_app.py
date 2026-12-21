@@ -974,7 +974,7 @@ with st.sidebar:
 
     model = st.text_input(
         "Model",
-        value="MiniMaxAI/MiniMax-M3",
+        value="MiniMaxAI/MiniMax-M3.1-Flash",
         help="Any tool-calling capable model served by Nebius Token Factory.",
     )
 

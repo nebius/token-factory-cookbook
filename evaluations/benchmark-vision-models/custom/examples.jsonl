@@ -1,0 +1,3 @@
+{"id":"digits","text":"Oak Lane Books — Invoice 00421 — Total due $19.20 USD","expected":{"invoice_id":"00421","currency":"USD","total":"19.20"}}
+{"id":"subtotal","text":"Invoice 78-A | Subtotal 30.00 | VAT 6.00 | Total due 36.00 GBP","expected":{"invoice_id":"78-A","currency":"GBP","total":"36.00"}}
+{"id":"missing","text":"Invoice 637 / Total due 42.00 / Payment on receipt","expected":{"invoice_id":"637","currency":null,"total":"42.00"}}

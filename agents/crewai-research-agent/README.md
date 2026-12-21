@@ -1,5 +1,7 @@
 # CrewAI with Nebius Token Factory
 
+Setting this up with a coding agent? Point it at [AGENTS.md](AGENTS.md).
+
 This example enriches the existing CrewAI integration with a runnable two-agent crew and a deterministic local tool. It uses CrewAI's built-in custom OpenAI-compatible route, so it does **not** add or require a Nebius provider class.
 
 The recipe calls the supported OpenAI-compatible **Chat Completions** interface at `https://api.tokenfactory.nebius.com/v1`. It does not use or claim stateful Responses API behavior.
@@ -51,6 +53,8 @@ uv run pytest -q
 ```
 
 The tests install a mocked OpenAI transport and make no network calls. They assert that CrewAI sends bearer-authenticated `POST /v1/chat/completions` requests with the raw Token Factory model ID.
+
+Each test keeps CrewAI's SQLite task history in a temporary directory, so the checks do not write to your user data directory.
 
 ## References
 

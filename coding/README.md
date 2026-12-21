@@ -18,12 +18,13 @@ References:
   - [Claude Code](#claude-code)
   - [Codex](#codex)
   - [OpenCode](#opencode)
+  - [Factory Droid](#factory-droid)
 - [Proxies](#proxies)
 
 ## Prerequisites
 
 - A [Token Factory](https://tokenfactory.nebius.com/) account and API key.
-- A supported coding agent installed (Cursor, Cline, Claude Code, Codex, or OpenCode).
+- A supported coding agent installed (Cursor, Cline, Claude Code, Codex, OpenCode, or Factory Droid).
 
 ## Top Coding Models @ Token Factory
 
@@ -33,9 +34,8 @@ For **Kimi K3.1 Pro**, start with the [Python quickstart](../models/kimi-k3.1-pr
 | --- | --- | --- |
 | `zai-org/GLM-5.3-Flash` | 1 M | 320 B (18 B active) |
 | `moonshotai/Kimi-K3` | 1M | 2.8T (104B active) |
-| `moonshotai/Kimi-K2.7-Code` | 256K | 1T (32B active) |
-| `zai-org/GLM-5.2` | 1M | 753B (17B active) |
-| `MiniMaxAI/MiniMax-M3` | 1M | 428B (23B active) |
+| `zai-org/GLM-5.4` | 1M | 754B |
+| `MiniMaxAI/MiniMax-M3.1-Flash` | 1M | 428B |
 
 ## Coding Agent Integrations
 
@@ -47,6 +47,7 @@ For **Kimi K3.1 Pro**, start with the [Python quickstart](../models/kimi-k3.1-pr
 | Claude Code | - | - | ✅ | [instructions](#claude-code) |
 | Codex | - | - | ✅ | [instructions](#codex) |
 | OpenCode | ✅ | ✅ | ✅ | [instructions](opencode.md) |
+| Factory Droid | - | ✅ | - | [instructions](factory-droid/README.md) |
 
 
 ## Cursor
@@ -83,6 +84,10 @@ Integrates using the following proxies:
 ## OpenCode
 
 See the [OpenCode integration guide](opencode.md) — setup walkthrough with screenshots, model picker, and what one real agent run costs.
+
+## Factory Droid
+
+See the [Factory Droid recipe](factory-droid/README.md) for a tested setup with no proxy: Droid's custom-model settings generated from the live catalog, a smoke test that makes Droid fix a real bug, and a [per-model record](factory-droid/RESULTS.md) of what works and what does not.
 
 ## Proxies
 

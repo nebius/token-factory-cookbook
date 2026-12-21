@@ -8,7 +8,7 @@ This recipe uses the Chat Completions compatibility path. Mattermost's **Use Res
 
 - A Mattermost deployment with the Agents plugin installed and enabled.
 - A Nebius Token Factory API key from [tokenfactory.nebius.com](https://tokenfactory.nebius.com/).
-- A model available to your Token Factory account. The sample uses `moonshotai/Kimi-K2.7-Code`; verify it, or select another model, from the [live model catalog](https://tokenfactory.nebius.com/model-catalog.md).
+- A model available to your Token Factory account. The sample uses `moonshotai/Kimi-K3`; verify it, or select another model, from the [live model catalog](https://tokenfactory.nebius.com/model-catalog.md).
 
 ## 1. Add the Token Factory service
 
@@ -20,7 +20,7 @@ In Mattermost, open **System Console > Plugins > Agents**, select **Add a Servic
 | **Service type** | **OpenAI Compatible** |
 | **API URL** | `https://api.tokenfactory.nebius.com/v1` |
 | **API Key** | Your Token Factory API key |
-| **Default Model** | `moonshotai/Kimi-K2.7-Code` or another model available to your account |
+| **Default Model** | `moonshotai/Kimi-K3` or another model available to your account |
 | **Use Responses API** | **Off** |
 
 Save the service. Mattermost may fetch the model list from Token Factory after the API URL and key are present; model IDs are case-sensitive.

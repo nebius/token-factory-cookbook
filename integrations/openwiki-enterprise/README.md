@@ -2,7 +2,7 @@
 
 # Build an enterprise knowledge base with OpenWiki and Kimi K2.7 Code
 
-[OpenWiki](https://github.com/langchain-ai/openwiki) is a LangChain documentation agent that generates and maintains a Markdown knowledge base from source repositories or connected knowledge sources. This guide configures OpenWiki to use `moonshotai/Kimi-K2.7-Code` through the Nebius Token Factory OpenAI-compatible API.
+[OpenWiki](https://github.com/langchain-ai/openwiki) is a LangChain documentation agent that generates and maintains a Markdown knowledge base from source repositories or connected knowledge sources. This guide configures OpenWiki to use `moonshotai/Kimi-K3` through the Nebius Token Factory OpenAI-compatible API.
 
 You can use the same foundation for two related use cases:
 
@@ -65,7 +65,7 @@ from an approved secret manager instead of persisting it on a shared machine:
 ```bash
 export NEBIUS_API_KEY="your-token-factory-key"
 export OPENWIKI_PROVIDER="nebius"
-export OPENWIKI_MODEL_ID="moonshotai/Kimi-K2.7-Code"
+export OPENWIKI_MODEL_ID="moonshotai/Kimi-K3"
 ```
 
 Do not commit the API key to the repository, a documentation page, a notebook, or a CI workflow.
@@ -74,7 +74,7 @@ Set the complete model ID explicitly. This makes a model change reviewable and
 avoids relying on an interactive preset:
 
 ```bash
-export OPENWIKI_MODEL_ID="moonshotai/Kimi-K2.7-Code"
+export OPENWIKI_MODEL_ID="moonshotai/Kimi-K3"
 ```
 
 Before changing the model, provider, system prompt, or connector scope in a
@@ -205,7 +205,7 @@ For CI, provide the key as a protected secret and configure the same provider co
   env:
     NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
     OPENWIKI_PROVIDER: nebius
-    OPENWIKI_MODEL_ID: moonshotai/Kimi-K2.7-Code
+    OPENWIKI_MODEL_ID: moonshotai/Kimi-K3
     OPENWIKI_TELEMETRY_DISABLED: "1"
 ```
 
@@ -326,7 +326,7 @@ Never print the API key itself.
 Model identifiers are case-sensitive. Use:
 
 ```text
-moonshotai/Kimi-K2.7-Code
+moonshotai/Kimi-K3
 ```
 
 Available models can change over time. Check the current [Nebius Token Factory model catalogue](https://tokenfactory.nebius.com/) if the identifier is unavailable to your account.

@@ -1,7 +1,7 @@
 [project]
 name = "nemotron-agents"
 version = "0.1.0"
-description = "Nemotron-3-Ultra-550b-a55b and Kimi-K3 deep research agents with cost tracking"
+description = "Nemotron-3.5-Super-VL and Kimi-K3 deep research agents with cost tracking"
 requires-python = ">=3.12"
 dependencies = [
     "deepagents>=0.5.9",

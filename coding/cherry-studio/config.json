@@ -7,7 +7,7 @@
     }
   },
   "model": {
-    "id": "moonshotai/Kimi-K2.7-Code",
+    "id": "moonshotai/Kimi-K3",
     "name": "Kimi K2.7 Code",
     "endpointTypes": ["openai-chat-completions"]
   }

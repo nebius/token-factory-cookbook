@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import httpx
+import pytest
 from openai import OpenAI
 
 from agent import (
@@ -12,6 +14,12 @@ from agent import (
     build_llm,
     lookup_topic_brief,
 )
+
+
+@pytest.fixture(autouse=True)
+def isolated_crewai_storage(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Keep CrewAI's SQLite task history inside each test's temporary folder."""
+    monkeypatch.setenv("CREWAI_STORAGE_DIR", str(tmp_path))
 
 
 def test_llm_uses_native_custom_openai_chat_configuration() -> None:
