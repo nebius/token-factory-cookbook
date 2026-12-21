@@ -1,5 +1,7 @@
 # OpenCode with Nebius Token Factory
 
+Setting this up with a coding agent? Point it at [AGENTS.md](AGENTS.md).
+
 OpenCode already discovers Nebius Token Factory through
 [Models.dev](https://models.dev). No custom provider or proxy is required:
 OpenCode routes the catalog entry through `@ai-sdk/openai-compatible` to the
@@ -49,8 +51,10 @@ The included checker validates the existing integration rather than creating
 another provider. It checks the canonical endpoint, API-key environment name,
 OpenAI-compatible client, active status, text I/O, and tool support:
 
+Run the checker from this recipe folder:
+
 ```bash
-python integrations/opencode/validate_provider.py \
+python validate_provider.py \
   --model openai/gpt-oss-120b
 ```
 

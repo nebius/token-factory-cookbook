@@ -39,7 +39,7 @@ flowchart LR
 | --- | --- |
 | Endpoint | `https://api.tokenfactory.nebius.com/v1/` (OpenAI-compatible) |
 | Preferred model | `moonshotai/Kimi-K3.1-Pro`, override with `KIMI_MODEL` |
-| Fallbacks | `moonshotai/Kimi-K3`, then `moonshotai/Kimi-K2.6`, if the key can't use the preferred model. The sidebar says when a fallback is active. |
+| Fallback | `moonshotai/Kimi-K3`, if the key can't use the preferred model. The sidebar says when a fallback is active. |
 | Reasoning effort | Sidebar choice, `high` by default |
 | Self-review rounds | Sidebar slider, 1 to 4, default 3 |
 | Build limits | 120 s per build, up to 3 automatic repairs per version |

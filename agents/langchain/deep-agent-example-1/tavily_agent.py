@@ -41,7 +41,7 @@ def main() -> None:
     require_keys()
 
     tavily_search = TavilySearch(max_results=5, search_depth="advanced")
-    model = ChatNebius(model="MiniMaxAI/MiniMax-M3")
+    model = ChatNebius(model="MiniMaxAI/MiniMax-M3.1-Flash")
     agent = create_deep_agent(model=model, tools=[tavily_search])
 
     result = agent.invoke({
