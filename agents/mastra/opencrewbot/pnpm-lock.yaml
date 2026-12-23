@@ -12,6 +12,8 @@ overrides:
   '@modelcontextprotocol/node@2.0.0': 2.1.2
   re2js@2.8.6: 2.8.7
   follow-redirects@1.16.1: 1.16.2
+  cross-spawn@7.0.6: 7.1.2
+  ws@8.22.0: 8.23.1
   agent-browser>zod: 4.6.7
   agent-browser>node-simctl: '-'
   agent-browser>webdriverio: '-'
@@ -25,10 +27,10 @@ importers:
     dependencies:
       '@composio/core':
         specifier: ^0.23.0
-        version: 0.23.0(ws@8.22.0)(zod@4.6.7)
+        version: 0.23.0(ws@8.23.1)(zod@4.6.7)
       '@composio/mastra':
         specifier: ^0.10.5
-        version: 0.10.5(@composio/core@0.23.0(ws@8.22.0)(zod@4.6.7))(@mastra/core@1.76.0(supports-color@7.2.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(zod@4.6.7)
+        version: 0.10.5(@composio/core@0.23.0(ws@8.23.1)(zod@4.6.7))(@mastra/core@1.76.0(supports-color@7.2.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(zod@4.6.7)
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
@@ -1413,8 +1415,8 @@ packages:
     resolution: {integrity: sha512-ixNtAJndqh173VQ4KodSdJEI6nuioBWI0V1ITNKhZZsO0pEMoDxz539T4FTTbSZ/xIOSuDnzxLVRqBVSvPNE2g==}
     engines: {node: '>=18.0'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -2547,7 +2549,7 @@ packages:
       '@smithy/hash-node': '>=4.3.0 <5'
       '@smithy/signature-v4': '>=5.4.0 <6'
       undici: 7.30.1
-      ws: ^8.21.0
+      ws: 8.23.1
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-node':
@@ -3089,8 +3091,8 @@ packages:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
 
-  ws@8.22.0:
-    resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3280,13 +3282,13 @@ snapshots:
 
   '@composio/client@2.0.0-rc.11': {}
 
-  '@composio/core@0.23.0(ws@8.22.0)(zod@4.6.7)':
+  '@composio/core@0.23.0(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@composio/client': 2.0.0-rc.11
       '@composio/json-schema-to-zod': 0.3.4(zod@4.6.7)
       '@types/json-schema': 7.0.15
       is-fs-case-sensitive: 2.0.0
-      openai: 7.32.0(undici@7.30.1)(ws@8.22.0)(zod@4.6.7)
+      openai: 7.32.0(undici@7.30.1)(ws@8.23.1)(zod@4.6.7)
       picocolors: 1.1.1
       pusher-js: 8.6.0
       semver: 7.8.5
@@ -3306,9 +3308,9 @@ snapshots:
       re2js: 2.8.7
       zod: 4.6.7
 
-  '@composio/mastra@0.10.5(@composio/core@0.23.0(ws@8.22.0)(zod@4.6.7))(@mastra/core@1.76.0(supports-color@7.2.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(zod@4.6.7)':
+  '@composio/mastra@0.10.5(@composio/core@0.23.0(ws@8.23.1)(zod@4.6.7))(@mastra/core@1.76.0(supports-color@7.2.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@composio/core': 0.23.0(ws@8.22.0)(zod@4.6.7)
+      '@composio/core': 0.23.0(ws@8.23.1)(zod@4.6.7)
       '@mastra/core': 1.76.0(supports-color@7.2.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@mastra/schema-compat': 1.3.13(zod@4.6.7)
       zod: 4.6.7
@@ -3588,7 +3590,7 @@ snapshots:
   '@libsql/isomorphic-ws@0.1.5':
     dependencies:
       '@types/ws': 8.18.2
-      ws: 8.22.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -3659,7 +3661,7 @@ snapshots:
       picomatch: 4.0.7
       posthog-node: 5.55.2
       re2js: 2.8.7
-      ws: 8.22.0
+      ws: 8.23.1
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     transitivePeerDependencies:
@@ -3742,7 +3744,7 @@ snapshots:
   '@modelcontextprotocol/client@2.4.0':
     dependencies:
       '@modelcontextprotocol/core': 2.4.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       jose: 6.2.12
@@ -4177,7 +4179,7 @@ snapshots:
   agent-browser@0.19.0(patch_hash=a1dc25fe63b7e8dd794f406aed781dd559cd062892119f0272a9509ba70240e8):
     dependencies:
       playwright-core: 1.64.0
-      ws: 8.22.0
+      ws: 8.23.1
       zod: 4.6.7
     transitivePeerDependencies:
       - bufferutil
@@ -4400,7 +4402,7 @@ snapshots:
 
   croner@10.0.1: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4778,7 +4780,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -4834,7 +4836,7 @@ snapshots:
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -5899,10 +5901,10 @@ snapshots:
       define-properties: 1.2.1
       es-object-atoms: 1.1.2
 
-  openai@7.32.0(undici@7.30.1)(ws@8.22.0)(zod@4.6.7):
+  openai@7.32.0(undici@7.30.1)(ws@8.23.1)(zod@4.6.7):
     optionalDependencies:
       undici: 7.30.1
-      ws: 8.22.0
+      ws: 8.23.1
       zod: 4.6.7
 
   openapi-types@12.1.3: {}
@@ -6594,7 +6596,7 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
-  ws@8.22.0: {}
+  ws@8.23.1: {}
 
   xxhash-wasm@1.1.0: {}
 

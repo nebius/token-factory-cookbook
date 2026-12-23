@@ -12,6 +12,8 @@ overrides:
   '@modelcontextprotocol/node@2.0.0': 2.1.2
   're2js@2.8.6': 2.8.7
   'follow-redirects@1.16.1': 1.16.2
+  'cross-spawn@7.0.6': 7.1.2
+  'ws@8.22.0': 8.23.1
   'agent-browser>zod': 4.6.7
   # OpenDuet uses BrowserManager over CDP, not the mobile/CLI exports.
   'agent-browser>node-simctl': '-'
