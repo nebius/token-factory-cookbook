@@ -8,6 +8,7 @@ Token Factory exposes an **OpenAI-compatible API** at `https://api.tokenfactory.
 
 | Integration | Description | Type |
 |-------------|-------------|------|
+| [Bolna](bolna/) | Verify a streamed shop answer and test the same model in a browser voice call | Voice agent |
 | [OpenClaw](openclaw/) | Run self-hosted AI agents (WhatsApp, Telegram, Discord, …) on open models served by Token Factory | Self-hosted AI assistant |
 | [Tavily](tavily/) | LLM-optimized search API for agentic research, competitive intelligence, and web-grounded agents | Search / Research |
 | [Pixeltable](pixeltable/) | Multimodal AI data infrastructure with native Token Factory chat completions and embeddings | Data / RAG framework |
