@@ -13,6 +13,7 @@ Explore complete applications and interactive coding examples for Nebius Token F
 | [Sketch to Walkthrough](sketch-to-walkthrough/) | Turn a hand-drawn floor plan into a checked, walkable 3D model | Included in this repository |
 | [Paper to interactive explainer](paper-to-interactive-explainer/) | Turn a research paper into a self-tested, interactive HTML explainer | Included in this repository |
 | [Napkin to 3D print](napkin-to-3d-print/) | Turn a hand-drawn sketch into a parametric CadQuery model and a printable STL | Included in this repository |
+| [Part Forge](part-forge/) | Describe a part in one sentence; GLM-5.4 writes parametric CAD in the browser and a built-in reviewer checks it until it's print-ready | Included in this repository |
 | [Image to 3D](image-to-3d/) | Turn a photo into an interactive Three.js scene with Kimi, then refine it in plain language | Included in this repository |
 | [Footnote](footnote/) | Turn a report PDF into a spreadsheet model where every number links to its page, then check the report's claims | Included in this repository |
 | [Pantry](pantry/) | Shared-home grocery agent with Kimi K3.1 Pro: invite your household, talk or type what you need, each member's own agent joins over MCP, and nobody is charged until everyone approves their share | Included in this repository |
@@ -133,6 +134,21 @@ dimension and STL, STEP and Python downloads.
 |-
 
 Built by [Arindam Majumder](https://github.com/Arindam200).
+
+---
+
+## Part Forge
+
+[Part Forge](part-forge/) turns one sentence into a printable STL with no
+installs. GLM-5.4 on Nebius Token Factory writes the part as parametric
+manifold-3d code, the browser builds and checks the solid, and a reviewer
+model grades four rendered views each round until the part is print-ready.
+Every round shows its render, review, code diff and cost.
+
+| <img src="part-forge/assets/part-forge.png" width="600" alt="Part Forge replaying a recorded run: a print-ready 5-channel cable organizer">
+|-
+
+Built by [Shivay Lamba](https://github.com/shivaylamba).
 
 ---
 

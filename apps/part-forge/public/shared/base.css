@@ -1,0 +1,35 @@
+:root {
+  --bg: #0b0d10; --panel: #12161b; --panel-2: #181d23; --line: #252c35; --text: #e7ebef; --muted: #8b96a3;
+  --accent: #c8f169; --accent-ink: #11160a; --glm: #8ab4ff; --ds: #ffb86b; --ok: #6ee7a0; --bad: #ff7a7a; --warn: #ffd166;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); }
+a { color: var(--accent); }
+header.top { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: 16px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+header.top .sub { color: var(--muted); font-size: 13px; }
+header.top .spacer { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+button, .btn { font: inherit; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #3a4450; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 650; }
+button:disabled { opacity: .5; cursor: default; }
+textarea, input, select { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+textarea:focus, input:focus, select:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); }
+.chip:hover { color: var(--text); }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+pre { margin: 0; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #262d36; border-radius: 6px; }
+
+.nokey { background: #3a2a10; color: #ffd166; padding: 10px 20px; font-size: 13px; border-bottom: 1px solid #6a4d1a; }
+.nokey code { font-family: var(--mono); }

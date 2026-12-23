@@ -1,0 +1,12 @@
+{
+  "name": "part-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Describe a part in one sentence and get a printable STL: GLM-5.4 writes parametric CAD on Nebius Token Factory, with a built-in reviewer.",
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

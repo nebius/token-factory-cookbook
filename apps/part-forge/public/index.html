@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part Forge · GLM-5.4 on Nebius Token Factory</title>
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/forge.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="nokey" class="nokey" hidden>No <code>NEBIUS_API_KEY</code> found. Copy <code>env.example</code> to <code>.env</code>, add your key and restart the server.</div>
+<header class="top">
+  <h1>Part Forge</h1>
+  <span class="sub">Describe a part, get a printable STL</span>
+  <span class="spacer"></span>
+  <span class="pill"><span class="dot" style="background:var(--glm)"></span>GLM-5.4 designs</span>
+  <span class="pill"><span class="dot" style="background:var(--ds)"></span>DeepSeek V4.1 Flash FAST reviews</span>
+</header>
+
+<div class="layout">
+  <aside class="left">
+    <div class="panel pad">
+      <div class="label">What should it make?</div>
+      <textarea id="prompt" rows="6">A phone stand for desk use. Holds a phone in portrait at about 60° from horizontal, works with phones up to 12 mm thick including a case. Has a slot at the bottom of the back support so a USB-C cable can go through while charging. Footprint no bigger than 80 × 90 mm.</textarea>
+      <div class="presets" id="presets"></div>
+      <div class="row">
+        <label>GLM effort
+          <select id="effort">
+            <option>low</option><option>medium</option><option selected>high</option><option>xhigh</option><option>max</option>
+          </select>
+        </label>
+        <label>Max rounds
+          <select id="rounds"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+        </label>
+      </div>
+      <label class="stack">Reviewer
+        <select id="inspector">
+          <option value="deepseek-ai/DeepSeek-V4.1-Flash-1017-fast" selected>DeepSeek V4.1 Flash FAST (vision)</option>
+          <option value="moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro (vision)</option>
+          <option value="zai-org/GLM-5.3-Flash">GLM-5.3-Flash (vision)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button class="primary" id="go">Forge it</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <a class="small replay-link" href="/?replay=/examples/cable-organizer-3-rounds.json">Watch a recorded run (free, no key)</a>
+    </div>
+
+    <div class="panel pad">
+      <div class="label">Run cost</div>
+      <table class="stats num" id="stats">
+        <thead><tr><th></th><th>calls</th><th>out tok</th><th>time</th><th>cost</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <div class="muted small" id="cacheNote"></div>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="viewer panel" id="viewer">
+      <div class="overlay tl"><span id="roundLabel" class="pill">idle</span></div>
+      <div class="strip" id="strip"></div>
+      <div class="finale" id="finale"></div>
+      <div class="overlay tr" id="dims"></div>
+      <div class="overlay bl" id="checks"></div>
+      <div class="overlay br">
+        <button id="snap" title="Show the 4 views the reviewer saw" disabled>Reviewer view</button>
+        <button id="share" disabled>Share card</button>
+        <button id="stl" disabled>Download STL</button>
+      </div>
+      <img id="snapImg" class="snapImg" alt="">
+    </div>
+    <div class="panel codebox">
+      <div class="tabs"><button class="tab on" data-tab="code">Code</button><button class="tab" data-tab="spec">Spec</button><button class="tab" data-tab="diff">Diff vs last round</button></div>
+      <pre id="code" class="mono"></pre>
+    </div>
+  </section>
+
+  <aside class="right panel">
+    <div class="label pad-x">Timeline</div>
+    <div id="timeline"></div>
+  </aside>
+</div>
+
+<script type="module" src="/forge.js"></script>
+</body>
+</html>
