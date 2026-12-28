@@ -1,0 +1,10 @@
+.env
+.venv/
+.sandbox.json
+.sandbox.tmp
+adapter/
+data/
+training/
+runs/
+__pycache__/
+.ruff_cache/
