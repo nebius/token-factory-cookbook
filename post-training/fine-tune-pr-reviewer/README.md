@@ -97,6 +97,22 @@ uv run --env-file .env sandbox.py build --confirm-cost
 
 This billable build downloads and verifies the base model and creates a reusable CPU image in your own project. Rerun the command to resume polling after an interruption. The image reference is kept in `.sandbox.json`. For inference, [sandbox.py](sandbox.py) creates two network-disabled disposable sandboxes with four vCPUs and 8 GiB each. Only the tuned worker mounts the adapter. The loader verifies all 392 LoRA matrices.
 
+#### If a previous image is missing
+
+From this recipe directory, check the image saved in `.sandbox.json`. This makes a read-only request. It does not create an image, launch a worker or invoke a model.
+
+```bash
+uv run --env-file .env sandbox.py check
+```
+
+If the check reports a missing image or build, first confirm your project ID. An image can become unavailable after a cluster change. To authorize a **billable replacement** for a missing image or build, run the following once.
+
+```bash
+uv run --env-file .env sandbox.py build --replace-missing --confirm-cost
+```
+
+The script reuses a valid image, resumes an existing build and replaces a missing resource only after a 404. It saves the previous receipt under `runs/` before replacing it. Keep your `adapter/`, `data/` and `training/` folders. The next tuned run uploads any missing adapter files from the local export. No new fine-tuning job is needed. If you have no receipt yet, use the normal build command above.
+
 ### 5. Compare reviewers
 
 Choose a run. Start with Qwen alone to avoid the two external CLI calls per PR.

@@ -95,6 +95,22 @@ uv run --env-file .env sandbox.py build --confirm-cost
 
 The build installs CPU PyTorch, Transformers and PEFT, then downloads a [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) and verifies the weights. It saves the operation and image references in `.sandbox.json`. Rerunning this command resumes the same build or uses its completed image. Check the operation in the console if the build fails.
 
+#### If a previous image is missing
+
+From this recipe directory, check the image saved in `.sandbox.json`. This makes a read-only request. It does not create an image, launch a worker or invoke a model.
+
+```bash
+uv run --env-file .env sandbox.py check
+```
+
+If the check reports a missing image or build, first confirm your project ID. An image can become unavailable after a cluster change. To authorize a **billable replacement** for a missing image or build, run the following once.
+
+```bash
+uv run --env-file .env sandbox.py build --replace-missing --confirm-cost
+```
+
+The script reuses a valid image, resumes an existing build and replaces a missing resource only after a 404. It saves the previous receipt under `runs/` before replacing it. Keep your `adapter/`, `data/` and `training/` folders. The next tuned run uploads any missing adapter files from the local export. No new fine-tuning job is needed. If you have no receipt yet, use the normal build command above.
+
 ### 5. Run the comparison
 
 To compare just the two Qwens, use `uv run --env-file .env compare.py --live --qwen-only`. For all four readers, first install current Codex CLI and Claude Code versions on your PATH with access to the specified models. Sign in with `codex login` and `claude auth login`. Both CLIs run in fresh directories with tools disabled. The public examples and measurements go to both providers. The evaluation key remains on the client.

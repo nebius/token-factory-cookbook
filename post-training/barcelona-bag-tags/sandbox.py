@@ -76,30 +76,77 @@ def launch(session, spec):
     return str(uuid.UUID(result.json()["uuid"]))
 
 
+class MissingResource(RuntimeError):
+    """Only a confirmed missing image or build is eligible for replacement."""
+
+
+def lookup(session, resource, identifier):
+    uid = str(uuid.UUID(identifier))
+    route = f"inspect/{uid}/" if resource == "image" else f"operations/{uid}"
+    try:
+        return api(session, "GET", route).json()
+    except requests.HTTPError as exc:
+        if exc.response.status_code != 404:
+            raise
+        raise MissingResource(
+            f"The cached {resource} is unavailable in this project. Check NEBIUS_AI_PROJECT. "
+            "To start a paid replacement build, run "
+            "uv run --env-file .env sandbox.py build --replace-missing --confirm-cost. "
+            "Keep your local adapter/ directory."
+        ) from None
+
+
 def image_state(session):
-    state = json.loads(CACHE.read_text())
+    try:
+        state = json.loads(CACHE.read_text())
+    except FileNotFoundError:
+        raise ValueError("No cached image. Build the sandbox image first. See README.md.") from None
     if state["project"] != session.headers["Project"]:
         raise ValueError("This image belongs to another project. Check NEBIUS_AI_PROJECT.")
+    if "image" in state:
+        image = lookup(session, "image", state["image"])
+        if image.get("uuid") != state["image"]:
+            raise ValueError("Unexpected image response. No new build started.")
+    else:
+        # A previous build may still be running. Do not replace it on a timeout.
+        lookup(session, "build", state["build"])
     return state
 
 
-def build(session):
+def create_image(session):
+    images = api(session, "GET", "images?limit=100").json()["images"]
+    base = next((im for im in images if im.get("tag") == "python:3.12"
+                 and not im.get("operation_uuid")), None)
+    if not base:
+        raise ValueError("Public python:3.12 image unavailable. Check the Sandbox image catalog.")
+    op = launch(session, dict(image=base["uuid"], command="/bin/sh", args=["-c", BUILD],
+                              disposable=False, timeout=900))
+    print("Build operation", op, flush=True)
+    state = {"project": session.headers["Project"], "build": op, "base": base["uuid"]}
+    CACHE.write_text(json.dumps(state) + "\n")
+    return state
+
+
+def build(session, *, replace_missing=False):
     if CACHE.exists():
-        state = image_state(session)
+        try:
+            state = image_state(session)
+        except MissingResource:
+            if not replace_missing:
+                raise
+            # Keep the old receipt out of Git and retain it if the new launch fails.
+            archive = CACHE.parent / "runs" / f"previous-sandbox-{uuid.uuid4()}.json"
+            archive.parent.mkdir(exist_ok=True)
+            archive.write_bytes(CACHE.read_bytes())
+            print("Previous receipt saved to", archive)
+            state = create_image(session)
         if "image" in state:
             print("Using cached image", state["image"])
             return
     else:
-        images = api(session, "GET", "images?limit=100").json()["images"]
-        base = next((im for im in images if im.get("tag") == "python:3.12"
-                     and not im.get("operation_uuid")), None)
-        if not base:
-            raise ValueError("Public python:3.12 image unavailable. Check the Sandbox image catalog.")
-        op = launch(session, dict(image=base["uuid"], command="/bin/sh", args=["-c", BUILD],
-                                  disposable=False, timeout=900))
-        print("Build operation", op, flush=True)
-        state = {"project": session.headers["Project"], "build": op, "base": base["uuid"]}
-        CACHE.write_text(json.dumps(state) + "\n")
+        if replace_missing:
+            raise ValueError("No saved receipt to replace. See README.md for the first build.")
+        state = create_image(session)
     op = str(uuid.UUID(state["build"]))
     for _ in range(330):
         status = api(session, "GET", "operations/" + op).json()
@@ -290,6 +337,8 @@ class Reader:
         self.sequence = 0
         try:
             state = image_state(self.session)
+            if "image" not in state:
+                raise ValueError("Incomplete build. Run sandbox.py build --confirm-cost to resume polling.")
             spec = dict(image=str(uuid.UUID(state["image"])), command="/usr/local/bin/python3",
                         args=["-u", "-B", "-c", program(self.tuned)], networking={"enabled": False},
                         stdin={"value": "", "close": False}, disposable=True, timeout=1800)
@@ -362,13 +411,23 @@ class Reader:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build"])
+    parser.add_argument("action", choices=["build", "check"])
+    parser.add_argument("--replace-missing", action="store_true",
+                        help="Allow a replacement only when the cached resource returns HTTP 404.")
     parser.add_argument("--confirm-cost", action="store_true", help="Allow a billable image build.")
-    if not parser.parse_args().confirm_cost:
+    args = parser.parse_args()
+    if args.action == "check" and (args.confirm_cost or args.replace_missing):
+        parser.error("The check command takes no build flags.")
+    if args.action == "build" and not args.confirm_cost:
         parser.error("Add --confirm-cost to build a persistent image in your project.")
     try:
         with connect() as session:
-            build(session)
+            if args.action == "check":
+                if "image" not in image_state(session):
+                    raise ValueError("Incomplete build. Run sandbox.py build --confirm-cost to resume polling.")
+                print("Cached image available in the selected project.")
+            else:
+                build(session, replace_missing=args.replace_missing)
     except requests.HTTPError as exc:
         parser.error(f"Sandbox HTTP {exc.response.status_code}. Check your credentials, project and quota.")
     except requests.RequestException:

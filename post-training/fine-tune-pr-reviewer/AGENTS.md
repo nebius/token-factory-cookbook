@@ -18,3 +18,7 @@ Read [README.md](README.md) first. Run all commands from this directory. A succe
 - **Ask the user** before each live run. Offer `--qwen-only` to skip external CLIs. With both providers enabled, the short run sends three synthetic diffs to each CLI, the two-commit story sends two, and the full run sends 30. The $5 estimate stops subsequent review rounds only. Charges can exceed it.
 - Run `--merge-fixture` only with explicit approval. This can advance only a synthetic, temporary Git branch. Never grant access to the user's repository, merge a hosted PR, or turn model output into executable commands.
 - Verify the saved results in the new `runs/` subdirectory. Check that counts match the selected run. Keep incomplete or unverified attempts separate from scored runs. Report model decisions before the independent check, false approvals, latency and estimated cost. Do not fill in missing predictions. Follow the cleanup section of the README and ask before removing resources.
+
+## Existing sandbox images
+
+If `.sandbox.json` exists, use `uv run --env-file .env sandbox.py check` to verify the image without launching a worker. If the image or build is missing, confirm the project and keep the local adapter. **Ask the user** before a paid replacement. Only after approval run `uv run --env-file .env sandbox.py build --replace-missing --confirm-cost`. Never retry a paid build automatically or train a new adapter just because an image is unavailable.

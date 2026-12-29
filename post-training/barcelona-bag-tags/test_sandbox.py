@@ -41,14 +41,14 @@ class SandboxTests(unittest.TestCase):
         status = {"status": "SUCCESS", "result_image_uuid": image,
                   "metadata": {"result": {"state": {"exit_code": 0}}}}
         session.request.side_effect = [response({"images": images}), response({"uuid": op}),
-                                       response(status)]
+                                       response(status), response({"uuid": image})]
         with patch.object(sb, "CACHE") as cache, redirect_stdout(io.StringIO()):
             cache.exists.side_effect = [False, True]
             sb.build(session)
             cache.read_text.return_value = cache.write_text.call_args.args[0]
             sb.build(session)
             self.assertEqual(json.loads(cache.read_text())["image"], image)
-        self.assertEqual(session.request.call_count, 3)
+        self.assertEqual(session.request.call_count, 4)
         self.assertEqual(session.request.call_args_list[1].kwargs["json"]["image"], base)
         self.assertNotIn("NEBIUS_API_KEY", sb.BUILD)
         self.assertIn(sb.BASE_SHA, sb.BUILD)

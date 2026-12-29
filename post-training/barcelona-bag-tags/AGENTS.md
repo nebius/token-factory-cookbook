@@ -12,3 +12,7 @@ Run everything from this directory. Read [README.md](README.md) for context. The
 8. Verify live results from the new timestamped directory. Never substitute the recorded data on failure. Report the input set, model names, hits, timings, estimation assumptions and any incomplete rounds.
 
 If an export or image build is interrupted, check the saved operation before repeating it. See the README for cleanup. Do not delete existing data, adapters, or remote resources without approval.
+
+## Existing sandbox images
+
+If `.sandbox.json` exists, use `uv run --env-file .env sandbox.py check` to verify the image without launching a worker. If the image or build is missing, confirm the project and keep the local adapter. **Ask the user** before a paid replacement. Only after approval run `uv run --env-file .env sandbox.py build --replace-missing --confirm-cost`. Never retry a paid build automatically or train a new adapter just because an image is unavailable.
