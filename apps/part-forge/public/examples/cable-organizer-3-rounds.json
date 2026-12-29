@@ -1,0 +1,433 @@
+{
+  "demo": "forge",
+  "request": "A desk-edge cable organizer with 5 round channels for cables up to 6 mm in diameter. Each channel has a narrower opening (about 4.5 mm) at the top so cables snap in and stay. Flat bottom so it can be stuck to a desk with tape. Overall about 70 × 20 × 15 mm.",
+  "effort": "high",
+  "inspector": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+  "startedAt": "2026-12-05T12:30:32.030Z",
+  "rounds": [
+    {
+      "round": 1,
+      "glm": {
+        "usage": {
+          "prompt_tokens": 775,
+          "total_tokens": 2568,
+          "completion_tokens": 1793,
+          "completion_tokens_details": {
+            "reasoning_tokens": 995
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 775,
+          "reasoning_tokens": 995
+        },
+        "ms": 19912.899999976158
+      },
+      "measure": {
+        "m": {
+          "dims": [
+            70,
+            20,
+            15
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            70,
+            20,
+            15
+          ],
+          "volume_cm3": 15.185497194687255,
+          "triangles": 1152,
+          "genus": 0,
+          "bodies": 1
+        },
+        "checks": [
+          {
+            "name": "solid",
+            "pass": true,
+            "detail": "15.2 cm³"
+          },
+          {
+            "name": "one piece",
+            "pass": true,
+            "detail": "1 body"
+          },
+          {
+            "name": "on plate",
+            "pass": true,
+            "detail": "min Z 0.00 mm"
+          },
+          {
+            "name": "size matches spec",
+            "pass": true,
+            "detail": "got 70.0×20.0×15.0 vs spec 70×20×15"
+          },
+          {
+            "name": "mesh size",
+            "pass": true,
+            "detail": "1,152 tris"
+          }
+        ]
+      },
+      "spec": {
+        "name": "desk_edge_cable_organizer_5ch",
+        "expected_size_mm": [
+          70,
+          20,
+          15
+        ],
+        "features": [
+          "Overall body is a 70 x 20 x 15 mm block with rounded vertical corners and a flat bottom",
+          "Five parallel round channels run across the 20 mm width, evenly spaced at 13 mm pitch",
+          "Each channel bore is 6 mm diameter with its center 7 mm above the bottom",
+          "A 4.5 mm wide slot connects each channel bore to the top face for cable snap-in",
+          "Each slot flares open to ~8 mm at the top face as a lead-in funnel",
+          "Solid material between channels is at least 7 mm wide; bottom wall under channels is 4 mm thick"
+        ],
+        "print_orientation": "Flat on the build plate, bottom face down, channels opening upward (Z up)",
+        "notes": "Cables up to 6 mm snap in through the 4.5 mm slots and are retained in the round bores. Tape or adhesive pad on the flat underside."
+      },
+      "inspection": {
+        "verdict": "revise",
+        "score": 4,
+        "checklist": [
+          {
+            "feature": "Overall body 70 x 20 x 15 mm block, rounded vertical corners, flat bottom",
+            "ok": true,
+            "why": "Bounding box measures exactly 70x20x15; bottom is flat and sits on Z=0; vertical corners are rounded in TOP view."
+          },
+          {
+            "feature": "Five parallel round channels across the 20 mm width, evenly spaced at 13 mm pitch",
+            "ok": false,
+            "why": "FRONT view shows 5 channels, but they are spaced roughly 13 mm apart across a 70 mm length, not across the 20 mm width. The channels run along the 70 mm length, so the pitch is wrong for the stated orientation."
+          },
+          {
+            "feature": "Channel bore 6 mm diameter, center 7 mm above bottom",
+            "ok": true,
+            "why": "FRONT view shows round bores about 6 mm across with centers roughly 7 mm above the bottom."
+          },
+          {
+            "feature": "4.5 mm wide slot connecting each bore to the top face",
+            "ok": true,
+            "why": "FRONT view shows a narrow neck above each bore, visually consistent with ~4.5 mm."
+          },
+          {
+            "feature": "Slot flares to ~8 mm at top face as lead-in funnel",
+            "ok": true,
+            "why": "FRONT view shows the slot widening toward the top face, consistent with an ~8 mm funnel."
+          },
+          {
+            "feature": "Solid material between channels at least 7 mm; bottom wall under channels 4 mm",
+            "ok": false,
+            "why": "With 13 mm pitch and 6 mm bores, the web between channels is only ~7 mm at the bore line but the funnel openings (~8 mm) leave only ~5 mm at the top; the bottom wall under the bores is ~4 mm only if the bore center is 7 mm up, which is marginal. The stated 7 mm web is not clearly met at the top face."
+          }
+        ],
+        "issues": [
+          {
+            "severity": "high",
+            "problem": "Channels run along the 70 mm length instead of across the 20 mm width, so the part does not match the requested orientation and the 13 mm pitch is applied along the wrong axis.",
+            "fix": "Rotate the channel pattern 90 degrees so the five bores run along the 20 mm width (Y axis) and are spaced at 13 mm pitch along the 70 mm length (X axis)."
+          },
+          {
+            "severity": "med",
+            "problem": "The 8 mm top funnels leave only about 5 mm of solid material between adjacent channels, below the required 7 mm web.",
+            "fix": "Reduce the funnel width to ~6.5 mm or increase the pitch to ~14 mm so the top-face web between channels is at least 7 mm."
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "glm": {
+        "usage": {
+          "prompt_tokens": 2353,
+          "total_tokens": 3665,
+          "completion_tokens": 1312,
+          "completion_tokens_details": {
+            "reasoning_tokens": 449
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 704
+          },
+          "prompt_cache_hit_tokens": 704,
+          "prompt_cache_miss_tokens": 1649,
+          "reasoning_tokens": 449
+        },
+        "ms": 18002.599999964237
+      },
+      "measure": {
+        "m": {
+          "dims": [
+            70,
+            20,
+            15
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            70,
+            20,
+            15
+          ],
+          "volume_cm3": 15.321860831050891,
+          "triangles": 1152,
+          "genus": 0,
+          "bodies": 1
+        },
+        "checks": [
+          {
+            "name": "solid",
+            "pass": true,
+            "detail": "15.3 cm³"
+          },
+          {
+            "name": "one piece",
+            "pass": true,
+            "detail": "1 body"
+          },
+          {
+            "name": "on plate",
+            "pass": true,
+            "detail": "min Z 0.00 mm"
+          },
+          {
+            "name": "size matches spec",
+            "pass": true,
+            "detail": "got 70.0×20.0×15.0 vs spec 70×20×15"
+          },
+          {
+            "name": "mesh size",
+            "pass": true,
+            "detail": "1,152 tris"
+          }
+        ]
+      },
+      "spec": {
+        "name": "desk_edge_cable_organizer_5ch",
+        "expected_size_mm": [
+          70,
+          20,
+          15
+        ],
+        "features": [
+          "Overall body is a 70 x 20 x 15 mm block with rounded vertical corners and a flat bottom",
+          "Five parallel round channels run across the 20 mm width (along Y), spaced at 14 mm pitch along the 70 mm length",
+          "Each channel bore is 6 mm diameter with its center 7 mm above the bottom",
+          "A 4.5 mm wide slot connects each channel bore to the top face for cable snap-in",
+          "Each slot flares open to ~7 mm at the top face as a lead-in funnel",
+          "Solid web between adjacent channel openings is 7 mm at the top face; bottom wall under bores is 4 mm"
+        ],
+        "print_orientation": "Flat on the build plate, bottom face down, channels opening upward (Z up)",
+        "notes": "Inspector's high-severity orientation issue is incorrect: the bores are cylinders with axis along Y (cut through the full 20 mm width) and the five channels are spaced along X at 14 mm pitch - this matches the spec and is unchanged. The med issue is fixed: pitch increased 13 -> 14 mm and funnel width reduced 8 -> 7 mm, giving a 7 mm top-face web between adjacent channel openings."
+      },
+      "inspection": {
+        "verdict": "revise",
+        "score": 5,
+        "checklist": [
+          {
+            "feature": "Overall body 70 x 20 x 15 mm block with rounded vertical corners and flat bottom",
+            "ok": true,
+            "why": "Bounding box measures exactly 70x20x15, sits on plate at Z=0, corners appear rounded in TOP view."
+          },
+          {
+            "feature": "Five parallel round channels across the 20 mm width (along Y)",
+            "ok": true,
+            "why": "FRONT view shows 5 round bores running through the width; ISO confirms they run along Y."
+          },
+          {
+            "feature": "Channel bore 6 mm diameter, center 7 mm above bottom",
+            "ok": true,
+            "why": "Bores look ~6 mm and centered roughly mid-height in FRONT view; consistent with 7 mm center."
+          },
+          {
+            "feature": "4.5 mm slot connecting each bore to top face",
+            "ok": true,
+            "why": "FRONT view shows narrow slots above each bore, narrower than the bore diameter."
+          },
+          {
+            "feature": "Slot flares to ~7 mm lead-in funnel at top face",
+            "ok": false,
+            "why": "The top openings in FRONT view are narrow, roughly the same width as the slot; no visible flare/funnel is present."
+          },
+          {
+            "feature": "Solid web 7 mm between adjacent openings at top face; 4 mm bottom wall under bores",
+            "ok": true,
+            "why": "TOP view shows substantial solid webs between openings; bottom wall under bores looks ~4 mm."
+          }
+        ],
+        "issues": [
+          {
+            "severity": "med",
+            "problem": "The snap-in slots do not flare into a lead-in funnel at the top face; openings are narrow, making cable insertion harder than the requested ~7 mm funnel.",
+            "fix": "Add a chamfer/taper on the top of each slot widening from 4.5 mm at the bore to ~7 mm at the top face."
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "glm": {
+        "usage": {
+          "prompt_tokens": 3796,
+          "total_tokens": 4906,
+          "completion_tokens": 1110,
+          "completion_tokens_details": {
+            "reasoning_tokens": 228
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 320
+          },
+          "prompt_cache_hit_tokens": 320,
+          "prompt_cache_miss_tokens": 3476,
+          "reasoning_tokens": 228
+        },
+        "ms": 12092.900000035763
+      },
+      "measure": {
+        "m": {
+          "dims": [
+            70,
+            20,
+            15
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            70,
+            20,
+            15
+          ],
+          "volume_cm3": 15.135426171959981,
+          "triangles": 1152,
+          "genus": 0,
+          "bodies": 1
+        },
+        "checks": [
+          {
+            "name": "solid",
+            "pass": true,
+            "detail": "15.1 cm³"
+          },
+          {
+            "name": "one piece",
+            "pass": true,
+            "detail": "1 body"
+          },
+          {
+            "name": "on plate",
+            "pass": true,
+            "detail": "min Z 0.00 mm"
+          },
+          {
+            "name": "size matches spec",
+            "pass": true,
+            "detail": "got 70.0×20.0×15.0 vs spec 70×20×15"
+          },
+          {
+            "name": "mesh size",
+            "pass": true,
+            "detail": "1,152 tris"
+          }
+        ]
+      },
+      "spec": {
+        "name": "desk_edge_cable_organizer_5ch",
+        "expected_size_mm": [
+          70,
+          20,
+          15
+        ],
+        "features": [
+          "Overall body is a 70 x 20 x 15 mm block with rounded vertical corners and a flat bottom",
+          "Five parallel round channels run across the 20 mm width (along Y), spaced at 14 mm pitch along the 70 mm length",
+          "Each channel bore is 6 mm diameter with its center 7 mm above the bottom",
+          "A 4.5 mm wide slot connects each channel bore to the top face for cable snap-in",
+          "Each slot flares visibly from 4.5 mm to ~7 mm over the top 4.5 mm of height as a lead-in funnel",
+          "Solid web 7 mm between adjacent openings at top face; 4 mm bottom wall under bores"
+        ],
+        "print_orientation": "Flat on the build plate, bottom face down, channels opening upward (Z up)",
+        "notes": "The funnel existed previously but started only 3 mm below the top face, making the flare hard to see in renders. Fixed by starting the taper at Z=10.5 so the slot visibly widens from 4.5 mm to 7 mm across the top 4.5 mm of the part. Funnel width capped at 7 mm to preserve the 7 mm web between channels."
+      },
+      "inspection": {
+        "verdict": "revise",
+        "score": 6,
+        "checklist": [
+          {
+            "feature": "Overall body 70 x 20 x 15 mm block with rounded vertical corners and flat bottom",
+            "ok": true,
+            "why": "Bounding box measures exactly 70x20x15, sits on plate at Z=0, corners appear rounded in TOP view."
+          },
+          {
+            "feature": "Five parallel round channels across the 20 mm width (along Y), 14 mm pitch",
+            "ok": true,
+            "why": "FRONT view shows 5 round bores; TOP view shows 5 channels spaced evenly along the 70 mm length."
+          },
+          {
+            "feature": "Channel bore 6 mm diameter, center 7 mm above bottom",
+            "ok": true,
+            "why": "Bores look ~6 mm and centered roughly mid-height in FRONT view; consistent with 7 mm center."
+          },
+          {
+            "feature": "4.5 mm slot connecting bore to top face",
+            "ok": true,
+            "why": "Narrow slots visible above each bore in FRONT view, narrower than the bore."
+          },
+          {
+            "feature": "Slot flares from 4.5 mm to ~7 mm over top 4.5 mm as lead-in funnel",
+            "ok": false,
+            "why": "FRONT view shows the slots are essentially straight/parallel-sided with no visible flare or funnel at the top face."
+          },
+          {
+            "feature": "Solid web 7 mm between adjacent openings at top; 4 mm bottom wall under bores",
+            "ok": true,
+            "why": "TOP view shows solid webs between openings; FRONT view shows material below bores."
+          }
+        ],
+        "issues": [
+          {
+            "severity": "med",
+            "problem": "Snap-in slots have no lead-in funnel; they are straight-sided, making cable insertion harder than the requested flared opening.",
+            "fix": "Chamfer/flare each slot from 4.5 mm at the bore to ~7 mm at the top face over the top 4.5 mm of height."
+          }
+        ]
+      }
+    }
+  ],
+  "outcome": "passed in round 3 (1 minor issue left)",
+  "wallMs": 103924.59999996424,
+  "totalUsd": 0.092291928,
+  "stats": {
+    "zai-org/GLM-5.4": {
+      "label": "GLM-5.4",
+      "calls": 3,
+      "out": 4215,
+      "reasoning": 1672,
+      "prompt": 6924,
+      "cached": 1024,
+      "ms": 50008.39999997616,
+      "usd": 0.027072240000000004
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": {
+      "label": "DeepSeek V4.1 Flash FAST",
+      "calls": 6,
+      "out": 25454,
+      "reasoning": 24000,
+      "prompt": 7887,
+      "cached": 1024,
+      "ms": 42896.800000071526,
+      "usd": 0.06521968799999998
+    }
+  },
+  "finalCode": "// manifold-3d code\nconst L = 70;        // overall length (X)\nconst W = 20;        // overall width / depth (Y)\nconst H = 15;        // overall height (Z)\nconst N_CH = 5;      // number of channels\nconst CH_R = 3.0;    // channel bore radius (6 mm dia)\nconst SLOT_W = 4.5;  // snap-in slot width\nconst PITCH = 14;    // channel spacing along X\nconst Z_C = 7;       // channel bore center height (4 mm bottom wall)\nconst FUNNEL_W = 7;  // slot lead-in width at top face (leaves 7 mm web)\nconst FUNNEL_Z = 10.5; // height where funnel flare starts (visible 4.5 mm taper)\nconst CORNER_R = 3;  // vertical corner rounding\n\n// Base block with rounded vertical corners\nconst base = CrossSection.square([L, W])\n  .offset(-CORNER_R)\n  .offset(CORNER_R, 'Round')\n  .extrude(H);\n\nlet part = base;\n\nconst firstCx = (L - (N_CH - 1) * PITCH) / 2;\n\nfor (let i = 0; i < N_CH; i++) {\n  const cx = firstCx + i * PITCH;\n\n  // Round bore, axis along Y (across the 20 mm width), cut through full width\n  const bore = Manifold.cylinder(W + 2, CH_R, CH_R, 64, true)\n    .rotate([90, 0, 0])\n    .translate([cx, W / 2, Z_C]);\n\n  // Straight snap-in slot from bore to funnel start\n  const slot = Manifold.cube([SLOT_W, W + 2, FUNNEL_Z - (Z_C + 1) + 0.2], false)\n    .translate([cx - SLOT_W / 2, -1, Z_C + 1]);\n\n  // Funnel lead-in: hull from slot width at FUNNEL_Z to FUNNEL_W above top\n  const fLow = Manifold.cube([SLOT_W, W + 2, 0.2], false)\n    .translate([cx - SLOT_W / 2, -1, FUNNEL_Z]);\n  const fHigh = Manifold.cube([FUNNEL_W, W + 2, 0.2], false)\n    .translate([cx - FUNNEL_W / 2, -1, H + 0.3]);\n  const funnel = Manifold.hull([fLow, fHigh]);\n\n  part = part.subtract(bore).subtract(slot).subtract(funnel);\n}\n\nreturn part;\n"
+}

@@ -1,0 +1,160 @@
+{
+  "demo": "forge",
+  "request": "A desk-edge cable organizer with 5 round channels for cables up to 6 mm in diameter. Each channel has a narrower opening (about 4.5 mm) at the top so cables snap in and stay. Flat bottom so it can be stuck to a desk with tape. Overall about 70 × 20 × 15 mm.",
+  "effort": "high",
+  "inspector": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+  "startedAt": "2026-12-06T05:21:09.362Z",
+  "rounds": [
+    {
+      "round": 1,
+      "glm": {
+        "usage": {
+          "prompt_tokens": 775,
+          "total_tokens": 3168,
+          "completion_tokens": 2393,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1484
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 775,
+          "reasoning_tokens": 1484
+        },
+        "ms": 34344
+      },
+      "measure": {
+        "m": {
+          "dims": [
+            70,
+            20,
+            15
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ],
+          "max": [
+            70,
+            20,
+            15
+          ],
+          "volume_cm3": 15.301450982266687,
+          "triangles": 1208,
+          "genus": 0,
+          "bodies": 1
+        },
+        "checks": [
+          {
+            "name": "solid",
+            "pass": true,
+            "detail": "15.3 cm³"
+          },
+          {
+            "name": "one piece",
+            "pass": true,
+            "detail": "1 body"
+          },
+          {
+            "name": "on plate",
+            "pass": true,
+            "detail": "min Z 0.00 mm"
+          },
+          {
+            "name": "size matches spec",
+            "pass": true,
+            "detail": "got 70.0×20.0×15.0 vs spec 70×20×15"
+          },
+          {
+            "name": "mesh size",
+            "pass": true,
+            "detail": "1,208 tris"
+          }
+        ]
+      },
+      "spec": {
+        "name": "desk_edge_cable_organizer",
+        "expected_size_mm": [
+          70,
+          20,
+          15
+        ],
+        "features": [
+          "Overall block 70 x 20 x 15 mm with flat bottom on the build plate",
+          "5 parallel round channels running front-to-back (along Y), spaced 14 mm apart, centers at x = 7, 21, 35, 49, 63",
+          "Each channel is a 6.4 mm diameter bore with a 4.5 mm wide snap-in slot opening to the top face",
+          "Solid material under each channel (~4.3 mm floor) and walls >= 3.8 mm between channels and at the sides",
+          "Vertical outer corners rounded (r = 3 mm) and all four top edges chamfered ~45 degrees",
+          "Single connected solid, suitable for taping flat side down to a desk edge"
+        ],
+        "print_orientation": "Print flat on the bottom face (as modeled, Z up); channels run horizontally so they need no support, slots open upward",
+        "notes": "Cables up to 6 mm snap in through the 4.5 mm slots and are retained in the 6.4 mm bores."
+      },
+      "inspection": {
+        "verdict": "pass",
+        "score": 10,
+        "checklist": [
+          {
+            "feature": "Overall block 70 x 20 x 15 mm with flat bottom on the build plate",
+            "ok": true,
+            "why": "Measured bounding box is exactly 70.0 x 20.0 x 15.0 mm, min Z is 0.00 mm, and the RIGHT view shows a flat bottom."
+          },
+          {
+            "feature": "5 parallel round channels running front-to-back (along Y), spaced 14 mm apart, centers at x = 7, 21, 35, 49, 63",
+            "ok": true,
+            "why": "FRONT and TOP views show five evenly spaced channels running along Y; spacing and end margins are consistent with the specified centers."
+          },
+          {
+            "feature": "Each channel is a 6.4 mm diameter bore with a 4.5 mm wide snap-in slot opening to the top face",
+            "ok": true,
+            "why": "FRONT view shows five round bores with visibly narrower top slot openings, matching the keyhole snap-in profile."
+          },
+          {
+            "feature": "Solid material under each channel (~4.3 mm floor) and walls >= 3.8 mm between channels and at the sides",
+            "ok": true,
+            "why": "FRONT view shows a solid floor beneath the bores and substantial side/inter-channel walls; dimensions are consistent with the specified 3.8 mm minimum."
+          },
+          {
+            "feature": "Vertical outer corners rounded (r = 3 mm) and all four top edges chamfered ~45 degrees",
+            "ok": true,
+            "why": "ISO and TOP views show rounded vertical outer corners and chamfered top perimeter edges."
+          },
+          {
+            "feature": "Single connected solid, suitable for taping flat side down to a desk edge",
+            "ok": true,
+            "why": "Automatic checks report 1 body and 0.00 mm min Z; the flat bottom and connected geometry are visible."
+          }
+        ],
+        "issues": []
+      }
+    }
+  ],
+  "outcome": "passed in round 1",
+  "wallMs": 48502.40000003576,
+  "totalUsd": 0.028545,
+  "stats": {
+    "zai-org/GLM-5.4": {
+      "label": "GLM-5.4",
+      "calls": 1,
+      "out": 2393,
+      "reasoning": 1484,
+      "prompt": 775,
+      "cached": 0,
+      "ms": 34344,
+      "usd": 0.011614200000000002
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": {
+      "label": "DeepSeek V4.1 Flash FAST",
+      "calls": 1,
+      "out": 6718,
+      "reasoning": 6332,
+      "prompt": 1346,
+      "cached": 0,
+      "ms": 10335.5,
+      "usd": 0.0169308
+    }
+  },
+  "finalCode": "// manifold-3d code\nconst W = 70;        // overall width (X)\nconst D = 20;        // overall depth (Y)\nconst H = 15;        // overall height (Z)\nconst N_CH = 5;      // number of channels\nconst PITCH = 14;    // channel spacing\nconst HOLE_R = 3.2;  // channel bore radius (6.4 mm dia, fits 6 mm cable)\nconst SLOT_W = 4.5;  // snap-in slot width at top\nconst CH_Z = 7.5;    // channel axis height\nconst CORNER_R = 3;  // vertical corner rounding\nconst CHAM = 2.1;    // top edge chamfer size\nconst SEG = 64;\n\n// Base block with rounded vertical corners\nlet base = new CrossSection.square([W, D], false)\n  .offset(-CORNER_R)\n  .offset(CORNER_R, 'Round')\n  .extrude(H);\n\nlet cutters = [];\n\n// Channels + snap slots\nfor (let i = 0; i < N_CH; i++) {\n  const x = PITCH / 2 + i * PITCH; // 7, 21, 35, 49, 63\n  // round bore along Y\n  cutters.push(\n    Manifold.cylinder(D + 2, HOLE_R, HOLE_R, SEG, true)\n      .rotate([90, 0, 0])\n      .translate([x, D / 2, CH_Z])\n  );\n  // narrow slot from bore up through the top face\n  cutters.push(\n    Manifold.cube([SLOT_W, D + 2, H + 1 - CH_Z], false)\n      .translate([x - SLOT_W / 2, -1, CH_Z])\n  );\n}\n\n// 45-degree chamfers on the four top edges (long edges along X, short edges along Y)\nconst s = CHAM * Math.SQRT2 * 1.05;\n// front and back top edges (along X)\ncutters.push(\n  Manifold.cube([W + 4, s, s], true).rotate([45, 0, 0]).translate([W / 2, 0, H])\n);\ncutters.push(\n  Manifold.cube([W + 4, s, s], true).rotate([45, 0, 0]).translate([W / 2, D, H])\n);\n// left and right top edges (along Y)\ncutters.push(\n  Manifold.cube([s, D + 4, s], true).rotate([0, 45, 0]).translate([0, D / 2, H])\n);\ncutters.push(\n  Manifold.cube([s, D + 4, s], true).rotate([0, 45, 0]).translate([W, D / 2, H])\n);\n\nconst part = Manifold.difference([base, ...cutters]);\nreturn part;\n"
+}
