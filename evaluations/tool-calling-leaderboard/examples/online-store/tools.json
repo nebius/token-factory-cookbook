@@ -1,0 +1,241 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_orders",
+      "description": "List a customer's recent orders.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Customer email address"
+          },
+          "status": {
+            "type": "string",
+            "description": "Only orders with this status",
+            "enum": [
+              "processing",
+              "shipped",
+              "delivered",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "track_order",
+      "description": "Get the delivery status and tracking link for one order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order number, such as A1042"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "cancel_order",
+      "description": "Cancel an order that has not shipped yet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order number, such as A1042"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the customer is cancelling, if they said"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "refund_item",
+      "description": "Refund one item from a delivered order. The money is returned at once.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order number, such as A1042"
+          },
+          "item": {
+            "type": "string",
+            "description": "Item name as the customer wrote it"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the customer wants a refund, if they said"
+          }
+        },
+        "required": [
+          "order_id",
+          "item"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "change_address",
+      "description": "Change the delivery address of an order that has not shipped yet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order number, such as A1042"
+          },
+          "street": {
+            "type": "string",
+            "description": "Street and house number"
+          },
+          "city": {
+            "type": "string",
+            "description": "City"
+          },
+          "postcode": {
+            "type": "string",
+            "description": "Postcode"
+          }
+        },
+        "required": [
+          "order_id",
+          "street",
+          "city",
+          "postcode"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_products",
+      "description": "Search the shop for products.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look for"
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Highest price in euros"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_stock",
+      "description": "Check whether a product is in stock in one size.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "size": {
+            "type": "string",
+            "description": "Size",
+            "enum": [
+              "XS",
+              "S",
+              "M",
+              "L",
+              "XL"
+            ]
+          }
+        },
+        "required": [
+          "product",
+          "size"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "apply_discount",
+      "description": "Apply a discount code to an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order number, such as A1042"
+          },
+          "code": {
+            "type": "string",
+            "description": "Discount code"
+          }
+        },
+        "required": [
+          "order_id",
+          "code"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "open_ticket",
+      "description": "Hand the conversation to a human agent.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "description": "What the customer needs, in one sentence"
+          },
+          "priority": {
+            "type": "string",
+            "description": "How urgent it is",
+            "enum": [
+              "normal",
+              "urgent"
+            ],
+            "default": "normal"
+          }
+        },
+        "required": [
+          "summary"
+        ]
+      }
+    }
+  }
+]
