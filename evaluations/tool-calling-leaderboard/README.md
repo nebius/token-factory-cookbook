@@ -54,7 +54,7 @@ does not say how the requests were written.
 - [uv](https://docs.astral.sh/uv/), or Python 3.12 or newer with pip
 - A Token Factory API key from <https://tokenfactory.nebius.com>
 - A full run makes paid requests: 799 per model, 5,000 to 13,000 input tokens each. The recorded
-  runs of 19 models cost $97.00. `leaderboard.py models` prints an estimate before you spend anything.
+  runs of 19 models came to $97.00 at list price. `leaderboard.py models` prints an estimate before you spend anything.
 
 ## Set your API key
 
@@ -209,7 +209,9 @@ setup, `models`, and a `--limit 2` run on two models.
 - One run per model at `temperature=0`. No confidence intervals.
 - Median seconds is wall time for the whole response under shared load, with several models running
   at once. It is not a latency benchmark.
-- Cost uses the prices read at run time and counts reasoning tokens as output tokens.
+- Cost uses the prices read at run time and counts reasoning tokens as output tokens. It charges every
+  prompt at the full input price. The catalog lists a lower price for cached input (`input_cache_read`),
+  and every request here starts with the same tools, so your bill may be smaller.
 - The system prompt in `common.py` is the same for every model and was not tuned for any of them.
 
 `results/` holds every request and answer. `rm -rf .venv .env data results` removes everything.
