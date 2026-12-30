@@ -2,7 +2,7 @@
 
 # Tool-calling leaderboard
 
-![Four open models side by side: GLM-5.3 Flash 96.2%, DeepSeek V4.1 Flash 92.4%, Kimi K3 94.6% and gpt-oss-120b 77.1% accurate on the same 799 requests](preview.png)
+![Four open models side by side: GLM-5.3 Flash 96.2%, DeepSeek V4.1 Flash 1214 91.4%, Kimi K3 94.6% and gpt-oss-120b 77.1% accurate on the same 799 requests](preview.png)
 
 Score every tool-calling model on Nebius Token Factory on the same task, and get one table of
 accuracy, latency and cost. Use the table to choose two or three models to try, then
@@ -54,7 +54,7 @@ does not say how the requests were written.
 - [uv](https://docs.astral.sh/uv/), or Python 3.12 or newer with pip
 - A Token Factory API key from <https://tokenfactory.nebius.com>
 - A full run makes paid requests: 799 per model, 5,000 to 13,000 input tokens each. The recorded
-  run of 18 models cost $94.76. `leaderboard.py models` prints an estimate before you spend anything.
+  runs of 19 models cost $97.00. `leaderboard.py models` prints an estimate before you spend anything.
 
 ## Set your API key
 
@@ -94,10 +94,11 @@ per category and language.
 
 ## Recorded results
 
-Measured on December 22, 2026 on the public Token Factory endpoint, one run per model, five models
-at a time. All 18 models answered all 799 requests; none returned malformed tool-call JSON.
-[recorded/leaderboard-2026-12-22.json](recorded/leaderboard-2026-12-22.json) holds these rows with
-the per-language counts.
+Measured on the public Token Factory endpoint, one run per model. 18 models ran on December 22, 2026,
+five at a time. `deepseek-ai/DeepSeek-V4.1-Flash-1214` launched later and ran on December 30. All 19
+answered all 799 requests; none returned malformed tool-call JSON. The rows and per-language counts
+are in [leaderboard-2026-12-22.json](recorded/leaderboard-2026-12-22.json) and
+[leaderboard-2026-12-30.json](recorded/leaderboard-2026-12-30.json).
 
 | Model | Exact match | single | multi | lookalike | partial | clarify | no_tool | Cut off | Median s | $ per 1,000 requests |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -110,6 +111,7 @@ the per-language counts.
 | `moonshotai/Kimi-K3.1-Pro` | 93.7% | 97% | 79% | 97% | 92% | 97% | 98% | 1 | 1.9 | 16.74 |
 | `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast` | 92.6% | 92% | 94% | 91% | 82% | 94% | 100% | 0 | 0.8 | 5.64 |
 | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 92.4% | 90% | 94% | 90% | 90% | 99% | 98% | 1 | 1.5 | 2.81 |
+| `deepseek-ai/DeepSeek-V4.1-Flash-1214` | 91.4% | 90% | 94% | 89% | 78% | 96% | 100% | 0 | 1.7 | 2.81 |
 | `zai-org/GLM-5.4` | 90.2% | 90% | 91% | 87% | 78% | 92% | 98% | 3 | 0.9 | 12.44 |
 | `meta-models/muse-spark-open` | 89.0% | 92% | 91% | 87% | 62% | 83% | 95% | 0 | 2.0 | 12.29 |
 | `Qwen/Qwen3.8-27B` | 83.0% | 89% | 79% | 89% | 48% | 53% | 98% | 1 | 0.7 | 5.18 |
@@ -122,7 +124,7 @@ the per-language counts.
 
 \* Left the serverless catalog during or just after the run.
 
-What the numbers showed on that date:
+What the numbers showed:
 
 - `openai/gpt-oss-120b` and `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B` returned at most one tool call
   per response, so they scored 0% on `multi`. Five `multi` requests sent to `gpt-oss-120b` with

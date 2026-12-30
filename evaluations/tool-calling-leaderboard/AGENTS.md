@@ -63,7 +63,7 @@ prints `done   <model ID>` and a table row with `4/4` in the `scored` column
    On a no, skip to the hand-back and say no paid run was made.
 
 8. **Ask the user** before a full run. Show them the estimated input cost
-   line from step 6 first and say that output tokens are extra. The recorded 18-model run cost $94.76 and took about 90 minutes with `--jobs 5`.
+   line from step 6 first and say that output tokens are extra. The recorded run of 18 models cost $94.76 and took about 90 minutes with `--jobs 5`.
 
    ```bash
    uv run leaderboard.py run --run full
