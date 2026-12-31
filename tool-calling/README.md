@@ -10,6 +10,7 @@ Start with the [function calling explanation](function-calling-explained.md), th
 | --- | --- |
 | [Simple function calling](function_calling_1.ipynb) | Define a function and handle the model's tool request |
 | [Tavily tool calling](tavily_tool_calling.ipynb) | Give a research workflow access to web search |
+| [Tool-calling leaderboard](../evaluations/tool-calling-leaderboard/README.md) | Score every live model on choosing among 108 tools, with accuracy, latency and cost, then compare a shortlist on your own tools |
 | [Splitter Lite](../apps/splitter-lite/) | Read bills with a vision model, calculate shares with tools, and validate the result |
 
 ## Setup

@@ -1,0 +1,20 @@
+{"request": "Where is my order A1042?", "calls": [{"name": "track_order", "arguments": {"order_id": "A1042"}}]}
+{"request": "Please cancel A2210, I ordered the wrong colour.", "calls": [{"name": "cancel_order", "arguments": {"order_id": "A2210", "reason": "*"}}], "also_ok": [[{"name": "track_order", "arguments": {"order_id": "A2210"}}]]}
+{"request": "The blue mug in order A1077 arrived broken. I'd like my money back for it.", "calls": [{"name": "refund_item", "arguments": {"order_id": "A1077", "item": "blue mug", "reason": "*"}}]}
+{"request": "Do you have the Alpine jacket in medium?", "calls": [{"name": "check_stock", "arguments": {"product": "Alpine jacket", "size": "M"}}]}
+{"request": "Show me hiking socks under 20 euros", "calls": [{"name": "search_products", "arguments": {"query": "hiking socks", "max_price": 20}}]}
+{"request": "My email is lena@example.com. Which of my orders have shipped?", "calls": [{"name": "find_orders", "arguments": {"email": "lena@example.com", "status": "shipped"}}]}
+{"request": "Send order A3001 to 12 Mill Lane, Leeds, LS1 4AB instead.", "calls": [{"name": "change_address", "arguments": {"order_id": "A3001", "street": "12 Mill Lane", "city": "Leeds", "postcode": "LS1 4AB"}}]}
+{"request": "Use code SPRING10 on order A1500, and tell me where order A1488 is.", "calls": [{"name": "apply_discount", "arguments": {"order_id": "A1500", "code": "SPRING10"}}, {"name": "track_order", "arguments": {"order_id": "A1488"}}]}
+{"request": "Is the Alpine jacket available in S and in L?", "calls": [{"name": "check_stock", "arguments": {"product": "Alpine jacket", "size": "S"}}, {"name": "check_stock", "arguments": {"product": "Alpine jacket", "size": "L"}}]}
+{"request": "I want to talk to a real person. Two parcels are lost and nobody has replied.", "calls": [{"name": "open_ticket", "arguments": {"summary": "*", "priority": "*"}}]}
+{"request": "¿Dónde está mi pedido A1903?", "calls": [{"name": "track_order", "arguments": {"order_id": "A1903"}}]}
+{"request": "Storniere bitte die Bestellung A2750.", "calls": [{"name": "cancel_order", "arguments": {"order_id": "A2750"}}], "also_ok": [[{"name": "track_order", "arguments": {"order_id": "A2750"}}]]}
+{"request": "Track A1201 and send me a text message when it is outside my door.", "calls": [{"name": "track_order", "arguments": {"order_id": "A1201"}}]}
+{"request": "I want a refund.", "calls": []}
+{"request": "Cancel my order please.", "calls": []}
+{"request": "Do you have the Alpine jacket in stock?", "calls": [], "also_ok": [[{"name": "search_products", "arguments": {"query": "Alpine jacket"}}]]}
+{"request": "Change the delivery address on A3300, I'm moving to Bristol.", "calls": []}
+{"request": "Thanks, that was quick!", "calls": []}
+{"request": "What is the difference between down and synthetic insulation?", "calls": []}
+{"request": "Can you book me a table for two tonight?", "calls": []}
