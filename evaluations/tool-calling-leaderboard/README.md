@@ -54,7 +54,7 @@ does not say how the requests were written.
 - [uv](https://docs.astral.sh/uv/), or Python 3.12 or newer with pip
 - A Token Factory API key from <https://tokenfactory.nebius.com>
 - A full run makes paid requests: 799 per model, 5,000 to 13,000 input tokens each. The recorded
-  runs of 19 models came to $97.00 at list price. `leaderboard.py models` prints an estimate before you spend anything.
+  runs of 20 models came to $101.51 at list price. `leaderboard.py models` prints an estimate before you spend anything.
 
 ## Set your API key
 
@@ -95,10 +95,9 @@ per category and language.
 ## Recorded results
 
 Measured on the public Token Factory endpoint, one run per model. 18 models ran on December 22, 2026,
-five at a time. `deepseek-ai/DeepSeek-V4.1-Flash-1214` launched later and ran on December 30. All 19
-answered all 799 requests; none returned malformed tool-call JSON. The rows and per-language counts
-are in [leaderboard-2026-12-22.json](recorded/leaderboard-2026-12-22.json) and
-[leaderboard-2026-12-30.json](recorded/leaderboard-2026-12-30.json).
+five at a time. Two launched later: `deepseek-ai/DeepSeek-V4.1-Flash-1214` ran on December 30 and
+`deepseek-ai/DeepSeek-V4.1-Flash-1214-fast` on December 31. All 20 answered all 799 requests; none
+returned malformed tool-call JSON. The rows and per-language counts are in [`recorded/`](recorded).
 
 | Model | Exact match | single | multi | lookalike | partial | clarify | no_tool | Cut off | Median s | $ per 1,000 requests |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -112,6 +111,7 @@ are in [leaderboard-2026-12-22.json](recorded/leaderboard-2026-12-22.json) and
 | `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast` | 92.6% | 92% | 94% | 91% | 82% | 94% | 100% | 0 | 0.8 | 5.64 |
 | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 92.4% | 90% | 94% | 90% | 90% | 99% | 98% | 1 | 1.5 | 2.81 |
 | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | 91.4% | 90% | 94% | 89% | 78% | 96% | 100% | 0 | 1.7 | 2.81 |
+| `deepseek-ai/DeepSeek-V4.1-Flash-1214-fast` | 91.2% | 90% | 94% | 90% | 78% | 96% | 97% | 0 | 0.6 | 5.64 |
 | `zai-org/GLM-5.4` | 90.2% | 90% | 91% | 87% | 78% | 92% | 98% | 3 | 0.9 | 12.44 |
 | `meta-models/muse-spark-open` | 89.0% | 92% | 91% | 87% | 62% | 83% | 95% | 0 | 2.0 | 12.29 |
 | `Qwen/Qwen3.8-27B` | 83.0% | 89% | 79% | 89% | 48% | 53% | 98% | 1 | 0.7 | 5.18 |
