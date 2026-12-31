@@ -35,7 +35,6 @@ For **Kimi K3.1 Pro**, start with the [Python quickstart](../models/kimi-k3.1-pr
 | `zai-org/GLM-5.3-Flash` | 1 M | 320 B (18 B active) |
 | `moonshotai/Kimi-K3` | 1M | 2.8T (104B active) |
 | `zai-org/GLM-5.4` | 1M | 754B |
-| `MiniMaxAI/MiniMax-M3.1-Flash` | 1M | 428B |
 
 ## Coding Agent Integrations
 
@@ -82,6 +81,8 @@ Integrates using the following proxies:
 - [Nebius TF Relay](https://nebius-tf-relay.vercel.app/)
 
 ## OpenCode
+
+For configuration validation and lifecycle checks, use the [tested OpenCode setup recipe](../integrations/opencode/).
 
 See the [OpenCode integration guide](opencode.md) — setup walkthrough with screenshots, model picker, and what one real agent run costs.
 
