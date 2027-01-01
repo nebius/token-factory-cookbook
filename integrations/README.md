@@ -18,6 +18,7 @@ Token Factory exposes an **OpenAI-compatible API** at `https://api.tokenfactory.
 | [Tendem by Toloka](tendem-invoice-validation/) | Confidence-gated human validation: extract invoice fields with a Token Factory vision model, escalate only the uncertain ones to a vetted human expert | Human-in-the-loop |
 | [OpenEnv prompt optimization](openenv/prompt-optimization/) | Build an [OpenEnv](https://github.com/huggingface/OpenEnv) IT access-request environment and optimize an agent's system prompt against its reward using Token Factory models as policy, reflector and judge | Agent environments / RL |
 | [OpenUI incident console](openui-incident-console/) | On-call console where a Token Factory model answers with generative UI: badges, impact cards, charts, tables and a rollback command built with [OpenUI](https://www.openui.com/) from incident tool data | Generative UI |
+| [Primitive First Worker](batch-coverage/) | Check downloaded batch results for missing or duplicate IDs after the submitting process exits | Batch processing |
 
 > Looking for the official integrations catalog? See [docs.tokenfactory.nebius.com/integrations](https://docs.tokenfactory.nebius.com/integrations/overview).
 
